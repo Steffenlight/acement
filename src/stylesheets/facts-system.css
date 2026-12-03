@@ -459,3 +459,13 @@
 .fs-facts .css-1v3m2dw {
     letter-spacing: -0.025em !important;
 }
+
+/* 2026-12-03: review chip lines up with the Benefits label on the left
+   (label sits 20px in, 10px on phones), instead of the grid's wider gutter. */
+.section--reviews-overview-carousel > .css-hjkrkj {
+    grid-column: full;
+    padding-inline: 20px;
+}
+@media (max-width: 767px) {
+    .section--reviews-overview-carousel > .css-hjkrkj { padding-inline: 10px; }
+}
