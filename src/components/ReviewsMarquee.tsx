@@ -1,6 +1,8 @@
 import React from 'react'
 import type { JSX } from 'react/jsx-runtime'
 
+import { REVIEWS } from '../product3/components/ReviewsMarquee.tsx'
+
 
 
 // Component
@@ -75,40 +77,17 @@ import type { JSX } from 'react/jsx-runtime'
             )
         }
 
+        /* Same quotes as the product page, from one list, so the two pages can't
+         * disagree. They're placeholders: see the note on REVIEWS. */
         function MarqueeItems() {
             return (
                 <>
-                    <ReviewItem
-                        quote="“Game changer for your energy and health”"
-                        author="Ines K"
-                    />
-                    <ReviewItem
-                        quote="“It works!”"
-                        author="Samsara L"
-                    />
-                    <ReviewItem
-                        quote="“This supplement is the future”"
-                        author="zachary W"
-                    />
-                    <ReviewItem
-                        quote="“It’s a game changer!”"
-                        author="Valerie O"
-                    />
-                    <ReviewItem
-                        quote="“Revitalized mind and body”"
-                        author="Amanda K"
-                    />
-                    <ReviewItem
-                        quote="“A lifesaver”"
-                        author="Catherine J"
-                    />
-                    <ReviewItem
-                        quote="“Convenient and Effective”"
-                        author="Antoine v"
-                    />
+                    {REVIEWS.map(r => (
+                        <ReviewItem key={r.author} quote={r.quote} author={r.author} />
+                    ))}
                 </>
             )
         }
-    
+
 
 export default ReviewsMarquee

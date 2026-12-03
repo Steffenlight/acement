@@ -1,0 +1,302 @@
+/* Comparison band — rebuilt to Timeline's spec.
+ *
+ * Every value below was measured off get.timeline.com/lp/muscle-meta at 1440
+ * and at 375, not estimated from a screenshot:
+ *
+ *   label column        304px  /  184px
+ *   comparison columns  152px  /  100px
+ *   header row          124px both
+ *   body rows           56px, 83px when the label wraps to two lines
+ *   label type          Tool Serif 22px / 19px, 135% line height, #292923
+ *   column name type    Suisse Intl Medium 17px / 16px, sentence case
+ *   marks               22px in the brand column, 20px in the others
+ *   label cell padding  12px 8px 12px 0, info icon in a 32px box
+ *   rules               2px tall, dotted on a 6px pitch, full table width
+ *
+ * The backdrop is the brand column alone: #F3F3EC at an 8px radius, running
+ * the full height of the table, header included. Timeline also puts #FCFCFA
+ * under the label column and under the comparison pair; those are dropped, so
+ * the only tone in the section is the one column being argued for. There is
+ * no band colour behind the section either — it is the page's own off-white.
+ */
+
+.product-page-3 .cb {
+    background: #FFFFFC;
+    padding-block: clamp(48px, calc(37.8px + 2.84vw), 82px);
+    min-width: 0;
+    --cb-gutter: clamp(24px, calc(15.26px + 2.33vw), 60px);
+    --cb-label: 304px;
+    --cb-col: 152px;
+    --cb-head-h: 124px;
+    --cb-row-h: 56px;
+    --cb-ink: var(--timeline-colors-gray-600);
+    --cb-panel-brand: #F3F3EC;
+    --cb-dot: rgba(41, 41, 35, 0.28);
+}
+
+.product-page-3 .cb-inner {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--cb-gutter);
+    display: grid;
+    gap: 32px 24px;
+}
+
+/* Heading -------------------------------------------------------------- */
+
+/* All three lines in this block are full ink. Timeline sets the eyebrow, the
+ * title and the standfirst to #292923 at full opacity, with no muted tier at
+ * all, which is why the standfirst here was reading as a caption rather than
+ * as the sentence the section turns on. */
+.product-page-3 .cb-eyebrow {
+    font-family: var(--timeline-fonts-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-variant-numeric: slashed-zero;
+    color: var(--cb-ink);
+    margin: 0 0 var(--timeline-space-xs);
+}
+
+.product-page-3 .cb-title {
+    font-family: var(--timeline-fonts-sans);
+    font-size: clamp(32px, calc(21.3px + 1.19vw), 46px);
+    font-weight: 450;
+    line-height: 110%;
+    letter-spacing: -0.69px;
+    color: var(--cb-ink);
+    max-width: 14ch;
+    margin: 0;
+}
+
+/* The serif standfirst is the page's recognisable voice gesture, used the way
+ * Timeline uses theirs: one sentence under the title, before any of the
+ * table's claims. */
+.product-page-3 .cb-standfirst {
+    font-family: var(--timeline-fonts-serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 135%;
+    letter-spacing: 0.077px;
+    color: var(--cb-ink);
+    max-width: 30ch;
+    margin: var(--timeline-space-sm) 0 0;
+}
+
+/* Table ---------------------------------------------------------------- */
+
+/* The scroll is on the wrapper, so the grid keeps its intrinsic width and the
+ * columns are never squeezed. The negative margin lets the track bleed to the
+ * section edges while the padding keeps the first column on the gutter, which
+ * is what Timeline does: on a phone the last column is cut by the viewport
+ * edge with no fade, which is the affordance. */
+.product-page-3 .cb-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-inline: calc(var(--cb-gutter) * -1);
+    padding-inline: var(--cb-gutter);
+    scroll-padding-inline-start: var(--cb-gutter);
+}
+
+.product-page-3 .cb-scroll::-webkit-scrollbar { display: none; }
+
+.product-page-3 .cb-table {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--cb-label) repeat(3, var(--cb-col));
+    width: max-content;
+    min-width: 100%;
+}
+
+/* Backdrop: the brand column only.
+ *
+ * Timeline also lays #FCFCFA panels under the label column and under the two
+ * comparison columns. Those are dropped here: on their off-white page the
+ * tone is almost invisible, and on ours it read as a grey box around the
+ * whole table rather than as a highlight on one column. Leaving only the
+ * brand panel is the point the device was making anyway. */
+.product-page-3 .cb-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Brand column, on top of the pair so its 8px radius is unbroken. */
+.product-page-3 .cb-panel-brand {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--cb-label);
+    width: var(--cb-col);
+    background: var(--cb-panel-brand);
+    border-radius: 8px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.product-page-3 .cb-row {
+    display: contents;
+}
+
+.product-page-3 .cb-label,
+.product-page-3 .cb-cell {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    min-height: var(--cb-row-h);
+}
+
+.product-page-3 .cb-label {
+    gap: 4px;
+    padding: 12px 8px 12px 0;
+    font-family: var(--timeline-fonts-serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 135%;
+    letter-spacing: 0.077px;
+    color: var(--cb-ink);
+}
+
+.product-page-3 .cb-labeltext {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-page-3 .cb-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    color: rgba(41, 41, 35, 0.4);
+}
+
+.product-page-3 .cb-info svg { width: 14px; height: 14px; display: block; }
+
+.product-page-3 .cb-cell {
+    justify-content: center;
+    text-align: center;
+}
+
+.product-page-3 .cb-cell svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.product-page-3 .cb-cell--brand svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Header row ----------------------------------------------------------- */
+
+.product-page-3 .cb-row--head .cb-label,
+.product-page-3 .cb-row--head .cb-cell {
+    min-height: var(--cb-head-h);
+    align-items: center;
+}
+
+.product-page-3 .cb-brand {
+    display: block;
+    width: 96px;
+    color: var(--cb-ink);
+}
+
+.product-page-3 .cb-brand svg { width: 100%; height: auto; display: block; }
+
+.product-page-3 .cb-colname {
+    font-family: var(--timeline-fonts-sans);
+    font-size: 17px;
+    font-weight: var(--timeline-fontWeights-medium);
+    line-height: 130%;
+    letter-spacing: 0.085px;
+    color: var(--cb-ink);
+    padding-inline: 8px;
+}
+
+.product-page-3 .cb-word {
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-2xs);
+    line-height: 130%;
+    color: var(--timeline-colors-blackAlpha-700);
+    padding-inline: 8px;
+}
+
+/* Rules ---------------------------------------------------------------- */
+
+/* 2px tall, dots on a 6px pitch, spanning the whole table. Timeline tiles a
+ * 6x2 SVG; a repeating gradient is the same picture without the request. */
+.product-page-3 .cb-rule {
+    grid-column: 1 / -1;
+    height: 2px;
+    position: relative;
+    z-index: 2;
+    background-image: repeating-linear-gradient(
+        to right,
+        var(--cb-dot) 0 2px,
+        transparent 2px 6px
+    );
+}
+
+.product-page-3 .cb-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Desktop -------------------------------------------------------------- */
+
+@media screen and (min-width: 960px) {
+    .product-page-3 .cb-inner {
+        grid-template-columns: 5fr 7fr;
+        align-items: center;
+    }
+}
+
+/* Phones --------------------------------------------------------------- */
+
+@media screen and (max-width: 959px) {
+    .product-page-3 .cb {
+        --cb-label: 184px;
+        --cb-col: 100px;
+    }
+
+    /* Heading centres above the table, as Timeline's does. */
+    .product-page-3 .cb-head {
+        text-align: center;
+    }
+
+    .product-page-3 .cb-title {
+        max-width: none;
+        margin-inline: auto;
+    }
+
+    .product-page-3 .cb-standfirst {
+        max-width: 42ch;
+        margin-inline: auto;
+    }
+
+    .product-page-3 .cb-label,
+    .product-page-3 .cb-standfirst {
+        font-size: 19px;
+    }
+
+    .product-page-3 .cb-colname {
+        font-size: 16px;
+    }
+
+    .product-page-3 .cb-brand {
+        width: 72px;
+    }
+}

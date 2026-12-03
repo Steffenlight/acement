@@ -1,0 +1,208 @@
+/* "How LIGHT is different" table. Mars Men's layout, systemlabs.com's styling:
+   mono caps, hairlines, square corners. Three equal columns with no row-name
+   column; each cell says its whole point. The cell photo runs full-bleed at
+   full brightness, the table sits on a frosted white card over it, and the
+   LIGHT column is a solid black strip with viewfinder brackets. */
+.ct {
+    --ct-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --ct-line: rgba(21, 21, 21, 0.2);
+    --ct-bracket: #151515;
+    --ct-ink: #151515;
+    --ct-soft: #5c6166;
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 96px 40px 120px;
+    overflow: hidden;
+    background: #c9d2d8;
+    color: var(--ct-ink);
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+}
+
+/* Full-bleed microscope shot of SC-01's yeast cells (the same photo as the
+   study-stats tile, upscaled to 2400px with Higgsfield so it stays sharp at
+   full width), shown as it is, with no wash. */
+.ct::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('/images/study-cells-hd.webp') 30% 68% / cover no-repeat;
+}
+
+/* Frosted white card holding the title and table */
+.ct-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 40px 48px;
+    background: rgba(250, 251, 252, 0.86);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+:where(.ct) h2 {
+    margin: 0;
+}
+
+.ct-title {
+    margin-bottom: 40px;
+    font-family: var(--ct-mono);
+    font-size: clamp(24px, 2.4vw, 36px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.ct-table {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Full width inside the flex column; auto margins alone would shrink it. */
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--ct-line);
+}
+
+.ct-row {
+    display: contents;
+}
+
+/* LIGHT column panel. Positioned rather than placed in the grid, so it never
+   takes a cell's slot; it covers the first of three equal columns. */
+.ct-panel {
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: 0;
+    width: calc(100% / 3);
+    border: 1px solid #000;
+    background: #000;
+}
+
+/* Viewfinder brackets just outside the panel, as on the founder photo */
+.ct-corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 0 solid var(--ct-ink);
+}
+
+.ct-corner--tl { top: -7px; left: -7px; border-top-width: 1px; border-left-width: 1px; }
+.ct-corner--tr { top: -7px; right: -7px; border-top-width: 1px; border-right-width: 1px; }
+.ct-corner--bl { bottom: -7px; left: -7px; border-bottom-width: 1px; border-left-width: 1px; }
+.ct-corner--br { bottom: -7px; right: -7px; border-bottom-width: 1px; border-right-width: 1px; }
+
+.ct-cell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    border-top: 1px solid var(--ct-line);
+    font-family: var(--ct-mono);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.ct-row--head .ct-cell {
+    min-height: 84px;
+    border-top: none;
+}
+
+.ct-cell {
+    justify-content: center;
+    padding: 0 16px;
+    color: var(--ct-soft);
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.ct-cell--brand {
+    border-top-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.ct-cell--head {
+    color: var(--ct-ink);
+    font-size: 15px;
+}
+
+.ct-brand {
+    display: flex;
+    color: #fff;
+}
+
+.ct-brand .light-wordmark {
+    width: auto;
+    height: clamp(16px, 1.6vw, 22px);
+    color: #fff;
+    /* The LIGHT glow: a soft white halo, as on the brand's lit wordmark. */
+    filter:
+        drop-shadow(0 0 4px rgba(255, 255, 255, 0.9))
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.55))
+        drop-shadow(0 0 30px rgba(190, 220, 255, 0.35));
+}
+
+/* Square mono badges where a word is not needed */
+.ct-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--ct-soft);
+    color: var(--ct-soft);
+    font-size: 13px;
+    line-height: 1;
+}
+
+.ct-badge--yes {
+    border-color: #000;
+    background: #000;
+    color: #fff;
+}
+
+/* Phones: the same three columns, tighter */
+@media (max-width: 767px) {
+    .ct {
+        padding: 48px 12px;
+    }
+
+    .ct-card {
+        padding: 36px 12px 28px;
+    }
+
+    .ct-title {
+        margin-bottom: 32px;
+    }
+
+    .ct-row--head .ct-cell {
+        min-height: 72px;
+    }
+
+    .ct-cell {
+        min-height: 60px;
+        padding: 0 6px;
+        font-size: 11px;
+    }
+
+    .ct-cell--head {
+        font-size: 12px;
+    }
+
+    .ct-badge {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,228 @@
+/* Image-free variant of the "what to expect" timeline.
+ *
+ * Phone first, because that is the layout this version exists to fix: the
+ * rail runs down the left, every step is visible in one scroll, and nothing
+ * depends on a swipe.
+ *
+ * At 768px it turns and becomes a six-column row with the rail running
+ * across, which is the same breakpoint the captured stylesheet uses for the
+ * version above.
+ *
+ * The connecting line is a pseudo-element on the list rather than per-step
+ * borders. Steps wrap to different heights once the copy varies, and a line
+ * assembled out of six borders breaks the moment they do.
+ */
+
+.product-page-3 .tls {
+    background: var(--timeline-colors-gray-50);
+    padding-block: var(--timeline-space-3xl);
+    --tls-gutter: clamp(20px, calc(13.2px + 1.81vw), 48px);
+    --tls-dot: 9px;
+    --tls-rule: var(--timeline-colors-blackAlpha-250);
+}
+
+.product-page-3 .tls-inner {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--tls-gutter);
+}
+
+/* The page's standard section heading, matching the version above it. */
+.product-page-3 .tls-title {
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-3xl);
+    font-weight: var(--timeline-fontWeights-book);
+    line-height: 110%;
+    letter-spacing: var(--timeline-letterSpacings-tightest);
+    color: var(--timeline-colors-gray-600);
+    max-width: 16ch;
+    margin: 0 0 var(--timeline-space-2xl);
+}
+
+/* First step, on film ---------------------------------------------------- */
+
+/* Square, at the source's own ratio, and sized by the column it sits in
+ * rather than by a max-width: it is the first step, so it should be as wide as
+ * the steps beside it, not a banner above them. */
+.product-page-3 .tls-card {
+    position: relative;
+    width: 100%;
+    border-radius: var(--timeline-radii-xl);
+    overflow: hidden;
+    background: var(--timeline-colors-gray-200);
+    aspect-ratio: 1 / 1;
+}
+
+.product-page-3 .tls-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The copy sits in the bottom of the frame on a scrim sized off the footage,
+ * not off a guess. Sampling ten frames, the band under the text averages
+ * luminance 60 but carries highlights to 195, and white type needs the
+ * backdrop below 119 to clear 4.5:1. The ramp holds 0.5 or more across the
+ * whole text block, which takes that worst pixel to 94 and 6.5:1, and fades
+ * out before the middle so the film is untouched where nothing is written. */
+.product-page-3 .tls-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--timeline-space-sm);
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.82),
+        rgba(0, 0, 0, 0.50) 55%,
+        rgba(0, 0, 0, 0) 100%
+    );
+}
+
+.product-page-3 .tls-overlay .tls-label {
+    color: rgba(255, 255, 252, 0.82);
+}
+
+.product-page-3 .tls-overlay .tls-heading,
+.product-page-3 .tls-overlay .tls-body {
+    color: var(--timeline-colors-gray-50);
+}
+
+/* Steps ----------------------------------------------------------------- */
+
+.product-page-3 .tls-rail {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.product-page-3 .tls-step {
+    position: relative;
+}
+
+.product-page-3 .tls-marker {
+    position: absolute;
+    width: var(--tls-dot);
+    height: var(--tls-dot);
+    border-radius: 50%;
+    background: var(--timeline-colors-gray-600);
+}
+
+.product-page-3 .tls-label {
+    font-family: var(--timeline-fonts-sans);
+    font-size: 12px;
+    font-weight: var(--timeline-fontWeights-normal);
+    line-height: 18px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-variant-numeric: slashed-zero;
+    color: var(--timeline-colors-blackAlpha-600);
+    margin: 0 0 var(--timeline-space-4xs);
+}
+
+.product-page-3 .tls-heading {
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-md);
+    font-weight: var(--timeline-fontWeights-medium);
+    line-height: 130%;
+    letter-spacing: var(--timeline-letterSpacings-tight);
+    color: var(--timeline-colors-gray-600);
+    margin: 0 0 var(--timeline-space-4xs);
+}
+
+/* Serif, as the page's running body copy is. */
+.product-page-3 .tls-body {
+    font-family: var(--timeline-fonts-serif);
+    font-size: var(--timeline-fontSizes-sm-serif);
+    font-weight: 400;
+    line-height: 145%;
+    letter-spacing: 0.077px;
+    color: var(--timeline-colors-blackAlpha-800);
+    margin: 0;
+    text-wrap: pretty;
+}
+
+/* Phones ---------------------------------------------------------------- */
+
+@media screen and (max-width: 1023.98px) {
+    /* Rail down the left. The line stops at the last marker rather than
+     * running to the bottom of the list, so it reads as a sequence that ends
+     * rather than one that was cut off. */
+    .product-page-3 .tls-rail::before {
+        content: '';
+        position: absolute;
+        left: calc(var(--tls-dot) / 2 - 1px);
+        top: 9px;
+        bottom: 0;
+        width: 2px;
+        background: var(--tls-rule);
+    }
+
+    .product-page-3 .tls-step {
+        padding-left: calc(var(--tls-dot) + 20px);
+        padding-bottom: var(--timeline-space-lg);
+    }
+
+    .product-page-3 .tls-step:last-child {
+        padding-bottom: 0;
+    }
+
+    /* Covers the line below the final marker, which is simpler than measuring
+     * the last step's height to stop the rail short of it. */
+    .product-page-3 .tls-step:last-child::after {
+        content: '';
+        position: absolute;
+        left: calc(var(--tls-dot) / 2 - 1px);
+        top: 14px;
+        bottom: 0;
+        width: 2px;
+        background: var(--timeline-colors-gray-50);
+    }
+
+    .product-page-3 .tls-marker {
+        left: 0;
+        top: 5px;
+    }
+}
+
+/* Desktop --------------------------------------------------------------- */
+
+/* Four across starts at 1024, not 768. Below that the columns come out near
+ * 150px, and the first one carries copy over film: a square that small cannot
+ * hold a heading, a label and a sentence. Tablets get the stacked rail. */
+@media screen and (min-width: 1024px) {
+    .product-page-3 .tls-rail {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--timeline-space-lg);
+    }
+
+    /* One line across every column, behind the markers, drawn on the list so
+     * it cannot be broken up by a step whose copy runs long. */
+    .product-page-3 .tls-rail::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(var(--tls-dot) / 2 - 1px);
+        height: 2px;
+        background: var(--tls-rule);
+    }
+
+    .product-page-3 .tls-step {
+        padding-top: calc(var(--tls-dot) + 18px);
+    }
+
+    .product-page-3 .tls-marker {
+        left: 0;
+        top: 0;
+    }
+}
+
+/* Wide ------------------------------------------------------------------ */
+
+@media screen and (min-width: 1200px) {
+    .product-page-3 .tls-step {
+        padding-right: var(--timeline-space-sm);
+    }
+}

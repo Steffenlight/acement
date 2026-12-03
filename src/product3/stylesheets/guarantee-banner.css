@@ -1,0 +1,216 @@
+/* Guarantee banner — rebuilt to Timeline's "Powered by Mitopure" banner.
+ *
+ * Measured off timeline.com/products/mitopure-gummies at 1440 and at 375:
+ *
+ *   card            1421 x 400, 10px side margin, 12px radius, black
+ *                   367 wide, 4px side margin, 8px radius, on mobile
+ *   picture         full card, object-fit cover, behind the copy
+ *                   on mobile: its own 5:4 image stacked above the copy
+ *   copy column     545px, 39px in from the card edge, 60px top and bottom
+ *                   on mobile: 24px side gutter, 32px top, 40px bottom, centred
+ *   eyebrow         16px uppercase, pill beside it, 12px above the headline
+ *   headline        Suisse Intl 450, 30px / 1.2, -0.45px tracking
+ *                   24px / 1.2 on mobile
+ *                   lead in #FFFFFC, the rest at 60% white
+ *
+ * The photograph is dark on its left half by design, so the copy needs no
+ * scrim on desktop. */
+
+.product-page-3 .gb {
+    padding: 4px 10px;
+    max-width: 1920px;
+    margin-inline: auto;
+}
+
+.product-page-3 .gb-card {
+    position: relative;
+    display: grid;
+    min-height: 400px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.product-page-3 .gb-media,
+.product-page-3 .gb-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.product-page-3 .gb-media img {
+    display: block;
+    object-fit: cover;
+    object-position: 70% 40%;
+}
+
+.product-page-3 .gb-copy {
+    position: relative;
+    align-self: center;
+    width: 545px;
+    max-width: 45%;
+    margin-left: 39px;
+    padding-block: 60px;
+}
+
+.product-page-3 .gb-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-family: var(--timeline-fonts-sans);
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #FFFFFC;
+}
+
+.product-page-3 .gb-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: #FFFFFC;
+    color: #000;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+}
+
+.product-page-3 .gb-title {
+    margin: 0;
+    font-family: var(--timeline-fonts-sans);
+    font-size: 30px;
+    font-weight: 450;
+    line-height: 1.2;
+    letter-spacing: -0.45px;
+}
+
+.product-page-3 .gb-title-lead {
+    color: #FFFFFC;
+}
+
+.product-page-3 .gb-title-rest {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 767px) {
+    .product-page-3 .gb {
+        padding: 4px;
+    }
+
+    .product-page-3 .gb-card {
+        display: block;
+        min-height: 0;
+        border-radius: 8px;
+    }
+
+    .product-page-3 .gb-media,
+    .product-page-3 .gb-media img {
+        position: static;
+        height: auto;
+        aspect-ratio: 5 / 4;
+    }
+
+    .product-page-3 .gb-media img {
+        object-position: center;
+    }
+
+    .product-page-3 .gb-copy {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 32px 24px 40px;
+        text-align: center;
+    }
+
+    .product-page-3 .gb-eyebrow {
+        justify-content: center;
+    }
+
+    .product-page-3 .gb-title {
+        font-size: 24px;
+    }
+}
+
+/* Seed-style pass (2026-11-24), in LIGHT's tokens as the other Seed-style
+   sections use them: pale blue card (sampled from the photo's left edge),
+   32px corners, the bottle in its own column on the right, ink type in
+   Suisse Intl sentence case, ink pill. Drop .gb--seed in GuaranteeBanner.tsx
+   (and restore the mouth pictures) to undo. */
+.product-page-3 .gb--seed {
+    --gb-ink: #292923;
+    --gb-blue: #ccd5e3;
+    padding: 4px var(--ss-frame, 32px);
+}
+.product-page-3 .gb--seed .gb-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    min-height: 600px;
+    border-radius: 32px;
+    background: var(--gb-blue);
+}
+.product-page-3 .gb--seed .gb-media {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%);
+    mask-image: linear-gradient(to right, transparent 0, #000 22%);
+}
+.product-page-3 .gb--seed .gb-media img {
+    object-position: 50% 90%;
+}
+.product-page-3 .gb--seed .gb-copy {
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    max-width: 560px;
+    margin-left: clamp(32px, 5vw, 80px);
+    padding-block: 64px;
+}
+.product-page-3 .gb--seed .gb-eyebrow {
+    margin-bottom: 20px;
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: rgba(41, 41, 35, 0.6);
+}
+.product-page-3 .gb--seed .gb-pill {
+    height: 28px;
+    padding: 0 12px;
+    background: var(--gb-ink);
+    color: #fcfcf7;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+}
+.product-page-3 .gb--seed .gb-title {
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    font-size: clamp(32px, 3.3vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+.product-page-3 .gb--seed .gb-title-lead { color: var(--gb-ink); }
+.product-page-3 .gb--seed .gb-title-rest {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: rgba(41, 41, 35, 0.68);
+}
+
+@media (max-width: 767px) {
+    .product-page-3 .gb--seed { padding: 4px 16px; }
+    .product-page-3 .gb--seed .gb-card { display: block; border-radius: 24px; }
+    .product-page-3 .gb--seed .gb-media { -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent); mask-image: linear-gradient(to bottom, #000 75%, transparent); }
+    .product-page-3 .gb--seed .gb-media img { aspect-ratio: 1 / 1; object-position: 50% 75%; }
+    .product-page-3 .gb--seed .gb-copy { margin: 0; padding: 8px 24px 40px; }
+    .product-page-3 .gb--seed .gb-title { font-size: 30px; }
+    .product-page-3 .gb--seed .gb-title-rest { font-size: 16px; margin-inline: auto; }
+}

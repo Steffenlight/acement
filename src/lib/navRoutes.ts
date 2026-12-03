@@ -32,11 +32,11 @@ const ROUTES: Record<string, string> = {
     'help center': '/contact',
 
     // Legal
-    'privacy policy': '/privacy-policy',
-    'terms & conditions': '/terms-and-conditions',
-    'terms and conditions': '/terms-and-conditions',
+    'privacy policy': '/policy#privacy',
+    'terms & conditions': '/policy#terms',
+    'terms and conditions': '/policy#terms',
     // Alloy emits this label with a literal HTML entity rather than "&"
-    'terms &amp; conditions': '/terms-and-conditions',
+    'terms &amp; conditions': '/policy#terms',
 }
 
 export function routeForLabel(label: string): string | null {

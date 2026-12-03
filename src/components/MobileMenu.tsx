@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 
 import Menu_hamburger_three_bars from './icons/Menu_hamburger_three_bars.tsx'
+import { SectionLink } from './SiteFooter.tsx'
 
 // The drawer is portalled to document.body: the site header carries a
 // transform, which makes it the containing block for position: fixed and
@@ -14,14 +15,13 @@ import Menu_hamburger_three_bars from './icons/Menu_hamburger_three_bars.tsx'
 // routes, shown below 960px to match timeline.com's breakpoint.
 
 const LINKS: [string, string][] = [
-    ['Shop', '/products/mitopure-softgels-vegan'],
+    ['Shop', '/light'],
     ['Science', '/science'],
-    ['Benefits', '/benefits'],
-    ['About', '/about'],
-    ['Reviews', '/reviews'],
-    ['Testimonials', '/testimonials'],
-    ['Blog', '/blog'],
-    ['FAQ', '/faq'],
+    ['Results', '/light#results'],
+    ['What to expect', '/light#expect'],
+    ['How LIGHT is different', '/light#different'],
+    ['Reviews', '/light#reviews'],
+    ['FAQ', '/light#faqs'],
     ['Contact', '/contact'],
 ]
 
@@ -93,14 +93,18 @@ function MobileMenu() {
                         <ul>
                             {LINKS.map(([label, href]) => (
                                 <li key={href}>
-                                    <Link to={href} aria-current={location.pathname === href ? 'page' : undefined}>
-                                        {label}
-                                    </Link>
+                                    {href.includes('#') ? (
+                                        <SectionLink hash={href.slice(href.indexOf('#'))} onNavigate={() => setOpen(false)}>{label}</SectionLink>
+                                    ) : (
+                                        <Link to={href} aria-current={location.pathname === href ? 'page' : undefined}>
+                                            {label}
+                                        </Link>
+                                    )}
                                 </li>
                             ))}
                         </ul>
-                        <Link className={"acement-mobile-menu__cta"} to={"/products/mitopure-softgels-vegan"}>
-                            Shop softgels
+                        <Link className={"acement-mobile-menu__cta"} to={"/light"}>
+                            Shop LIGHT
                         </Link>
                     </nav>
                 </div>,

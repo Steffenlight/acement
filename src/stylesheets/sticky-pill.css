@@ -1,0 +1,79 @@
+/* Floating buy pill in seed.com's style (2026-11-23), replacing the
+ * full-width Timeline strip. Measured from Seed at 1458px: 480 x 64 pill,
+ * 16px from the bottom-right corner, frosted dark glass, the product in a
+ * round thumbnail, the name, and a white pill button. While the page is
+ * scrolling it shrinks to just the round thumbnail, then opens again. */
+.scs {
+    --scs-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    /* Centred and always open (Steffen, 2026-11-23). */
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 60;
+    font-family: var(--scs-sans);
+    opacity: 0;
+    transform: translate(-50%, 24px);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.scs[data-shown="true"] { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.scs-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 64px;
+    width: 480px;
+    padding: 8px 8px 8px 8px;
+    box-sizing: border-box;
+    border-radius: 1000px;
+    background: rgba(60, 62, 58, 0.55);
+    backdrop-filter: blur(19px);
+    -webkit-backdrop-filter: blur(19px);
+    color: #fcfcf7;
+    overflow: hidden;
+    transition: width 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.scs-thumb {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(252, 252, 247, 0.2);
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+}
+.scs .scs-thumb { overflow: hidden; border-radius: 50%; }
+.scs-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+.scs-text {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+.scs-name { margin: 0; font-size: 16px; line-height: 1.25; }
+.scs-sub { margin: 0; /* was 2px, overridden to 0 by home-page CSS until the 2026-12-03 split; 0 is what shipped */ font-size: 12px; line-height: 1.2; opacity: 0.75; }
+.scs-name, .scs-sub { overflow: hidden; text-overflow: ellipsis; }
+.scs .scs-button {
+    flex: none;
+    height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 1000px;
+    background: #fcfcf7;
+    color: #292923;
+    font: 400 16px/1 var(--scs-sans);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+@media (max-width: 767px) {
+    .scs { left: 16px; right: 16px; bottom: 12px; transform: translateY(24px); }
+    .scs[data-shown="true"] { transform: none; }
+    .scs-pill { width: 100%; }
+    .scs-name { font-size: 15px; }
+    .scs .scs-button { padding: 0 14px; font-size: 15px; }
+    .scs-pill { gap: 8px; }
+    .scs-sub { font-size: 11px; }
+}

@@ -4,8 +4,85 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Prototype</title>
+        <!-- Stale-page guard (2026-11-27). Right after a deploy the edge can
+             briefly serve the previous page, whose script and stylesheet no
+             longer exist, and the site loads blank. If one of our own files
+             fails to load, reload once with a fresh copy. The 30s guard stops
+             a reload loop if something else is wrong. -->
+        <script>
+        (function(){
+          var KEY = 'light-stale-reload';
+          // Tidy the address bar after a guard reload.
+          if (/[?&]_r=/.test(location.search)) {
+            var c = new URL(location.href); c.searchParams.delete('_r');
+            history.replaceState(history.state, '', c.pathname + c.search + c.hash);
+          }
+          window.addEventListener('error', function(e){
+            var el = e.target;
+            if (!el || (el.tagName !== 'SCRIPT' && el.tagName !== 'LINK')) return;
+            var url = el.src || el.href || '';
+            if (url.indexOf(location.origin + '/') !== 0) return;
+            try {
+              var last = +sessionStorage.getItem(KEY) || 0;
+              if (Date.now() - last < 30000) return;
+              sessionStorage.setItem(KEY, String(Date.now()));
+            } catch (_) {}
+            var u = new URL(location.href);
+            u.searchParams.set('_r', Date.now().toString(36));
+            location.replace(u.toString());
+          }, true);
+        })();
+        </script>
+        <!-- LCP preload for /light (speed pass 2026-12-03). The page renders
+             client-side, so without this the hero image is only found after
+             the whole bundle has run. Same files and breakpoint as Img id 11
+             (src/product3/components/Img.tsx). -->
+        <script>
+        if (/^\/light(\/|$)/.test(location.pathname)) {
+          [['(min-width: 960px)', '/images/light-hero-wide.webp', null],
+           ['(max-width: 959px)', '/images/light-hero-v3-1000.webp', null]]
+          .forEach(function (x) {
+            var l = document.createElement('link');
+            l.rel = 'preload'; l.as = 'image'; l.media = x[0]; l.href = x[1];
+            l.setAttribute('fetchpriority', 'high');
+            if (x[2]) { l.setAttribute('imagesrcset', x[2]); l.setAttribute('imagesizes', '100vw'); }
+            document.head.appendChild(l);
+          });
+        }
+        </script>
+        <meta name="facebook-domain-verification" content="x07wbqq1qcxwh74xo8xjo3jyxm8xjm" />
+        <title>LIGHT</title>
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <!-- Meta Pixel (LIGHT Health Pixel). PageView fires per route from src/lib/metaPixel.ts. -->
+        <script>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1805898753788116');
+        </script>
+        <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1805898753788116&ev=PageView&noscript=1" /></noscript>
+        <!-- Trybe Attribution Pixel (Custom Domain). Product view and checkout events fire from src/lib/metaPixel.ts. -->
+        <script>
+        (function(w,d,p,s,u,pl,at) {
+          w._trybe = w._trybe || { pixelCode: p, storeId: s, platform: pl, autoTracking: at, customDomain: "track.lighthealth.co", serviceUrl: "https://prod-trybe-platform-6mi3j.ondigitalocean.app/attribution" };
+          var script = d.createElement('script');
+          script.src = u + '/pixel.js';
+          script.async = true;
+          script.setAttribute('data-pixel-code', p);
+          script.setAttribute('data-store-id', s);
+          script.setAttribute('data-platform', pl);
+          script.setAttribute('data-auto-tracking', at);
+          d.head.appendChild(script);
+        })(window, document, "px_61347835e4a7", "e0d120f0-d1c1-425f-bd27-6dcac06cf675", "https://track.lighthealth.co", "CUSTOM", "false");
+        </script>
+        <!-- End Trybe Attribution Pixel -->
+        <!-- Klaviyo onsite (sign-up forms) -->
+        <script async type="text/javascript" src="https://static.klaviyo.com/onsite/js/Tgzeh7/klaviyo.js?company_id=Tgzeh7"></script>
         <script type="module" src="/src/main.tsx"></script>
         </head>
-        <body></body>
+        <body><noscript><p>© 2026 NAMSA MEDTECH LLC · 5830 East 2nd Street, Ste 7000, Casper, WY 82609</p></noscript></body>
 </html>

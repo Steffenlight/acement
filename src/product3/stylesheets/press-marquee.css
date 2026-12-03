@@ -1,0 +1,58 @@
+/* Press marquee — logo above quote, five outlets scrolling.
+ *
+ * The items were centred on each other rather than aligned to a line. Each
+ * item is a column of a 60px logo box and a quote, and the quotes run to
+ * different line counts (two to four), so the items came out 126px, 177px and
+ * 152px tall. Centring items of unequal height staggers everything inside
+ * them: the logos sat at three different tops across a 26px spread, and so
+ * did the first line of every quote.
+ *
+ * Aligning to the start puts all five logo boxes on one top edge, and because
+ * those boxes are a fixed 60px, it puts every quote's first line on one edge
+ * too. The row's own height is unchanged — it was always set by the tallest
+ * item.
+ *
+ * Both selectors are needed. react-fast-marquee wraps the first pass in
+ * .rfm-initial-child-container and leaves the second pass as direct children
+ * of .rfm-marquee, so the flex parent is a different element in each. Scoped
+ * to this section: the gallery and review marquees on this page are single
+ * rows of equal-height children and want to stay centred. */
+
+.product-page-3 .section--press-marquee .rfm-marquee,
+.product-page-3 .section--press-marquee .rfm-initial-child-container {
+    align-items: flex-start;
+}
+
+/* Press strip logos (2026-11-10). Vogue and Women's Health come from the
+ * cycling-video overlay as white artwork, so they are inverted to black here,
+ * and set shorter than the 60px box: they are wide wordmarks with no padding,
+ * where the SVG logos carry their own. Centred in the box so the row's
+ * baseline matches the others. Applies on the home page as well. */
+.press-logo-only {
+    min-height: 60px;
+    justify-content: flex-start;
+}
+
+.press-logo-only .press-logo-img {
+    height: 30px !important;
+    width: auto;
+    margin: 15px 0;
+    filter: invert(1) grayscale(1) !important;
+}
+
+/* Home page host for the strip. .product-page-3 carries min-height: 100%,
+ * which on the home page stretched this wrapper to the height of the whole
+ * page and left a blank screen-and-a-half under the quotes. */
+.product-page-3.press-host {
+    min-height: 0;
+}
+
+/* Same fix for the /light sections reused on the home page (2026-12-03). */
+.product-page-3.lp-shared {
+    min-height: 0;
+    /* main is a grid item on the home page, so the results carousel's long
+       track widened the whole page to its own length. Inline-size containment
+       keeps it to the column (and, unlike overflow or paint containment, leaves
+       the fixed study drawer tied to the viewport). */
+    contain: inline-size;
+}

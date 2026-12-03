@@ -1,0 +1,547 @@
+/* Lab testing band (copied from systemlabs.com, centre figure only) */
+.lab-testing {
+    --lab-stone: #ccc;
+    --lab-bracket: #747474;
+    --lab-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+}
+
+.lab-testing p {
+    margin: 0;
+}
+
+/* Side rulers */
+.lab-testing__frame {
+    position: absolute;
+    inset: 0;
+    z-index: 81;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.lab-testing__ruler {
+    position: absolute;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    width: 8.33333vw;
+    height: 100%;
+}
+
+.lab-testing__ruler--left { left: 0; }
+.lab-testing__ruler--right { right: 0; }
+
+.lab-testing__ticks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: fit-content;
+    height: 100%;
+    padding: 20px 15px;
+    background: #000;
+}
+
+.lab-testing__tick {
+    width: 1vw;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lab-testing__tick--long {
+    width: 2.5vw;
+}
+
+/* Centre figure */
+.lab-testing__figure {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45vw;
+    height: 45vw;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: lighten;
+    cursor: none;
+}
+
+.lab-testing__figure video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.lab-testing__figure .lab-testing__figure-video--active {
+    opacity: 1;
+}
+
+/* Spin swap: the bottle's glowing outline fills 78% of its frame and she
+   fills 95% of hers (head to shoes), both centred. 1.12x and 6% up puts
+   the bottle's top level with her head. Greyscale so its cool blue glow
+   turns white like her X-ray look. Quicker crossfade so each 2 s turn reads. */
+.lab-testing__figure video.lab-testing__bottle {
+    transform: translateY(-6%) scale(1.12);
+    filter: grayscale(1) contrast(1.05);
+}
+
+.lab-testing__figure:has(.lab-testing__bottle) video {
+    transition-duration: 0.35s;
+}
+
+/* Cursor crosshair */
+.lab-testing__crosshair {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: difference;
+}
+
+.lab-testing__line-h,
+.lab-testing__line-v,
+.lab-testing__dot {
+    position: absolute;
+    background: #fff;
+}
+
+.lab-testing__line-h { left: 0; width: 100%; height: 1px; }
+.lab-testing__line-v { top: 0; width: 1px; height: 100%; }
+.lab-testing__dot { width: 10px; height: 10px; transform: translate(-4.5px, -4.5px); }
+
+.lab-testing__label {
+    position: absolute;
+    max-width: 320px;
+}
+
+.lab-testing__label p {
+    max-width: 170px;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--lab-stone);
+}
+
+.lab-testing__detail {
+    font-family: var(--lab-mono);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.lab-testing__detail--white { color: #fff; }
+.lab-testing__detail--muted { color: rgba(204, 204, 204, 0.5); }
+
+/* Test panel */
+.lab-testing__panel-wrap {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    padding: 30px;
+}
+
+.lab-testing__panel {
+    position: relative;
+    width: 83.33333vw;
+    max-width: 1400px;
+    margin: 0 auto;
+    border: 1px solid var(--lab-bracket);
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.lab-testing__row {
+    display: flex;
+    gap: 30px;
+    min-height: 180px;
+}
+
+.lab-testing__tabs-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    min-width: 180px;
+    padding: 15px;
+}
+
+.lab-testing__tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lab-testing__tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--lab-stone);
+    font-family: var(--lab-mono);
+    font-size: 15px;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.lab-testing__tab:hover { color: rgba(255, 255, 255, 0.7); }
+.lab-testing__tab--active,
+.lab-testing__tab--active:hover { color: #fff; }
+
+.lab-testing__marker {
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid #fff;
+    opacity: 0;
+}
+
+.lab-testing__tab:hover .lab-testing__marker { opacity: 0.3; }
+.lab-testing__tab--active .lab-testing__marker { opacity: 1; }
+
+.lab-testing__tabs-col .lab-testing__detail { margin-top: 15px; }
+
+.lab-testing__copy {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.lab-testing__copy p {
+    max-width: 500px;
+    color: var(--lab-stone);
+    font-size: 15px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.lab-testing__aside {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.lab-testing__vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+.lab-testing__badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 180px;
+    border-left: 1px solid var(--lab-bracket);
+    background: #000;
+}
+
+.lab-testing__badge video {
+    width: 66.6667%;
+    mix-blend-mode: lighten;
+}
+
+.lab-testing__progress {
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px;
+    border: 1px solid var(--lab-bracket);
+    transform: translateX(-50%);
+}
+
+.lab-testing__bar {
+    position: relative;
+    width: 15px;
+    height: 3px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.3);
+    transition: width 0.3s;
+}
+
+.lab-testing__bar--active { width: 50px; }
+
+.lab-testing__fill {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform-origin: left;
+    animation: lab-progress-fill 5000ms linear forwards;
+}
+
+@keyframes lab-progress-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* Mobile: the figure fills the frame top to bottom, so stack it above the
+   panel instead of under it, and let it run much larger than 45vw. */
+@media (max-width: 767px) {
+    .lab-testing {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        padding: 32px 0 30px;
+    }
+
+    .lab-testing__desktop { display: none; }
+
+    .lab-testing__figure {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 96vw;
+        height: 96vw;
+        transform: none;
+    }
+
+    .lab-testing__panel-wrap {
+        position: relative;
+        z-index: 90;
+        width: 100%;
+        margin-top: -36px;
+        padding: 0;
+    }
+
+    .lab-testing__row {
+        flex-direction: column;
+        gap: 0;
+        min-height: 0;
+    }
+
+    .lab-testing__tabs-col {
+        min-width: 0;
+        padding: 16px 16px 4px;
+    }
+
+    .lab-testing__tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 12px;
+    }
+
+    .lab-testing__tab {
+        font-size: 12px;
+    }
+
+    .lab-testing__copy p {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 64px;
+        margin: 8px 0 22px;
+        padding: 0 16px;
+        font-size: 14px;
+        line-height: 1.25;
+    }
+
+    .lab-testing__ticks { padding: 16px 0; }
+}
+
+/* Light version (2026-11-24). Matches the product page's light sections:
+   a white card with a hairline border on the off-white page. The figure
+   clips are negatives on black: invert turns them into a normal black-and-
+   white photo on white, and multiply drops that white into the paper colour. */
+.lab-testing--light {
+    --lab-paper: #fff;
+    --lab-ink: #292923;
+    --lab-stone: rgba(41, 41, 35, 0.75);
+    --lab-bracket: rgba(41, 41, 35, 0.12);
+
+    background: var(--lab-paper);
+    color: var(--lab-ink);
+}
+
+/* section-system.css paints every .lab-testing dark; this wins over it. */
+.product-page-3 .lab-testing--light,
+.product-page-3 .lab-testing--light .lab-testing__ticks {
+    background-color: var(--lab-paper);
+}
+
+.product-page-3 .lab-testing--light {
+    border: 1px solid #ececec;
+}
+
+.lab-testing--light .lab-testing__ticks { background: transparent; }
+.lab-testing--light .lab-testing__tick { background: rgba(41, 41, 35, 0.15); }
+
+.lab-testing--light .lab-testing__figure { mix-blend-mode: normal; }
+.lab-testing--light .lab-testing__figure video {
+    filter: invert(1) grayscale(1) contrast(0.92) brightness(1.2);
+}
+
+/* Chrome won't blend a video into the page, so the clip's white is tinted
+   to the paper colour by a multiply layer inside the box instead. */
+.lab-testing--light .lab-testing__figure::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--lab-paper);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+/* Chrome skips the blend when the box is its own layer (the centring
+   transform makes it one), so centre it without a transform here. */
+@media (min-width: 768px) {
+    .lab-testing--light .lab-testing__figure {
+        top: calc(50% - 22.5vw);
+        left: 27.5vw;
+        transform: none;
+    }
+}
+.lab-testing--light .lab-testing__figure video.lab-testing__bottle {
+    filter: invert(1) grayscale(1) contrast(0.92) brightness(1.2);
+}
+
+.lab-testing--light .lab-testing__label p { color: rgba(41, 41, 35, 0.6); }
+.lab-testing--light .lab-testing__detail--white { color: var(--lab-ink); }
+.lab-testing--light .lab-testing__detail--muted { color: rgba(41, 41, 35, 0.45); }
+
+.lab-testing--light .lab-testing__panel {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.lab-testing--light .lab-testing__tab { color: rgba(41, 41, 35, 0.45); }
+.lab-testing--light .lab-testing__tab:hover { color: rgba(41, 41, 35, 0.7); }
+.lab-testing--light .lab-testing__tab--active,
+.lab-testing--light .lab-testing__tab--active:hover { color: var(--lab-ink); }
+.lab-testing--light .lab-testing__marker { border-left-color: var(--lab-ink); }
+
+.lab-testing--light .lab-testing__copy p { color: var(--lab-ink); }
+
+/* Triangle tile stays dark: its glow only reads on black, and inverting it
+   turned it into a blue blob. Ink instead of pure black so it sits in the
+   page. */
+.lab-testing--light .lab-testing__badge { background: var(--lab-ink); }
+
+.lab-testing--light .lab-testing__bar { background: rgba(41, 41, 35, 0.15); }
+.lab-testing--light .lab-testing__fill { background: var(--lab-ink); }
+
+/* Seed-style pass on the dark band (2026-11-24), matching "How LIGHT
+   compares" (compare-glass.css): #0d0d0c ground, cream #fcfcf7 type in
+   Suisse Intl sentence case, a frosted glass card with 32px corners, pill
+   tabs and pill progress. The rulers go; the figure, crosshair and timing
+   stay. Scoped off the light version. Delete this block to undo. */
+.lab-testing:not(.lab-testing--light) {
+    --lab-cream: #fcfcf7;
+    --lab-stone: rgba(252, 252, 247, 0.6);
+    --lab-bracket: rgba(252, 252, 247, 0.2);
+    --lab-mono: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    color: var(--lab-cream);
+}
+.lab-testing:not(.lab-testing--light),
+.product-page-3 .lab-testing:not(.lab-testing--light) {
+    background-color: #0d0d0c;
+    border-radius: 32px;
+}
+.lab-testing:not(.lab-testing--light) .lab-testing__frame { display: none; }
+
+.lab-testing:not(.lab-testing--light) .lab-testing__detail {
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+.lab-testing:not(.lab-testing--light) .lab-testing__detail--muted { color: rgba(252, 252, 247, 0.45); }
+.lab-testing:not(.lab-testing--light) .lab-testing__label p { color: rgba(252, 252, 247, 0.7); }
+
+.lab-testing:not(.lab-testing--light) .lab-testing__panel {
+    border-radius: 32px;
+    border: 1px solid rgba(252, 252, 247, 0.2);
+    background: rgba(252, 252, 247, 0.1);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    overflow: hidden;
+}
+.lab-testing:not(.lab-testing--light) .lab-testing__tabs-col { padding: 20px; }
+.lab-testing:not(.lab-testing--light) .lab-testing__tabs { gap: 6px; align-items: flex-start; }
+.lab-testing:not(.lab-testing--light) .lab-testing__tab {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--lab-stone);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.lab-testing:not(.lab-testing--light) .lab-testing__tab:hover { color: var(--lab-cream); }
+.lab-testing:not(.lab-testing--light) .lab-testing__tab--active,
+.lab-testing:not(.lab-testing--light) .lab-testing__tab--active:hover {
+    background: rgba(252, 252, 247, 0.14);
+    border-color: rgba(252, 252, 247, 0.2);
+    color: var(--lab-cream);
+}
+.lab-testing:not(.lab-testing--light) .lab-testing__marker { display: none; }
+.lab-testing:not(.lab-testing--light) .lab-testing__tabs-col .lab-testing__detail { padding-left: 16px; }
+
+.lab-testing:not(.lab-testing--light) .lab-testing__copy p {
+    max-width: 520px;
+    color: var(--lab-cream);
+    font-size: clamp(18px, 1.5vw, 22px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.lab-testing:not(.lab-testing--light) .lab-testing__aside { padding: 16px 16px 16px 0; }
+.lab-testing:not(.lab-testing--light) .lab-testing__badge {
+    width: 160px;
+    height: 160px;
+    border-left: 0;
+    border-radius: 24px;
+    background: #000;
+}
+
+.lab-testing:not(.lab-testing--light) .lab-testing__progress {
+    bottom: 12px;
+    border: 0;
+    padding: 0;
+    gap: 6px;
+}
+.lab-testing:not(.lab-testing--light) .lab-testing__bar {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(252, 252, 247, 0.25);
+}
+.lab-testing:not(.lab-testing--light) .lab-testing__fill { background: var(--lab-cream); }
+
+@media (max-width: 767px) {
+    .lab-testing:not(.lab-testing--light),
+    .product-page-3 .lab-testing:not(.lab-testing--light) { border-radius: 24px; }
+    .lab-testing:not(.lab-testing--light) .lab-testing__panel-wrap { padding: 0 12px; }
+    .lab-testing:not(.lab-testing--light) .lab-testing__panel { border-radius: 24px; width: 100%; }
+    .lab-testing:not(.lab-testing--light) .lab-testing__tabs { display: grid; gap: 6px; }
+    .lab-testing:not(.lab-testing--light) .lab-testing__tab { font-size: 14px; padding: 7px 12px; justify-content: center; }
+    .lab-testing:not(.lab-testing--light) .lab-testing__copy p { font-size: 16px; margin-bottom: 30px; }
+}

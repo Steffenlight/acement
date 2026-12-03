@@ -1,0 +1,165 @@
+/* Photo band with four benefits under the /light hero (2026-11-20).
+ * Layout after seed.com's product-page benefits band: a rounded full-width
+ * photo, a large white headline on it, and a frosted panel along the bottom
+ * holding four icon + title + line columns. Our photo, icons and words. */
+.bb {
+    --bb-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    padding: 24px clamp(16px, 2.2vw, 42px);
+}
+.bb-card {
+    position: relative;
+    overflow: hidden;
+    /* Seed's band: 553px tall on desktop, 32px corners. */
+    border-radius: 32px;
+    height: 553px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    isolation: isolate;
+}
+.bb-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+.bb-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+    display: block;
+    /* Pulled in a little so she fills more of the band (2026-11-20). */
+    transform: scale(1.15);
+    transform-origin: 50% 60%;
+}
+/* The photo is a pale sky, so white type needs help: a soft darkening from
+ * the left (behind the headline) and from the bottom (behind the panel). */
+.bb-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgba(10, 14, 22, 0.55) 0%, rgba(10, 14, 22, 0.15) 55%, rgba(10, 14, 22, 0.05) 100%),
+        linear-gradient(0deg, rgba(10, 14, 22, 0.45) 0%, rgba(10, 14, 22, 0) 50%);
+}
+.bb-title {
+    font-family: var(--bb-sans);
+    font-weight: 400;
+    font-size: clamp(32px, 3.3vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0;
+    padding: clamp(40px, 7vw, 110px) clamp(24px, 3vw, 44px) 24px;
+    max-width: 22ch;
+}
+.bb-title sup { font-size: 0.45em; vertical-align: 0.9em; }
+.bb-panel {
+    margin: 0 clamp(12px, 1.2vw, 22px) clamp(12px, 1.2vw, 22px);
+    border-radius: clamp(18px, 2vw, 30px);
+    background: rgba(70, 72, 78, 0.38);
+    backdrop-filter: blur(22px) saturate(1.2);
+    -webkit-backdrop-filter: blur(22px) saturate(1.2);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    padding: clamp(24px, 2.8vw, 48px) clamp(24px, 3.2vw, 48px);
+    list-style: none;
+}
+.bb-item { display: flex; flex-direction: column; gap: 10px; }
+.bb-icon { width: 64px; height: 64px; margin-bottom: 14px; }
+.bb-icon svg { width: 100%; height: 100%; display: block; }
+.bb-name {
+    font-family: var(--bb-sans);
+    font-size: clamp(18px, 1.35vw, 22px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0;
+}
+.bb-line {
+    font-family: var(--bb-sans);
+    font-size: clamp(15px, 1.05vw, 17px);
+    line-height: 1.5;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+    .bb-card { height: auto; min-height: 553px; }
+    .bb-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.bb-dots { display: none; }
+
+/* Mobile copied from seed.com's "Feel the difference of a truly healthy
+ * gut" band at 375px (measured 2026-11-24): the photo fills the whole card
+ * under a flat 20% black tint (no gradients, no dark fade), headline 32px
+ * on top, then light frosted cards (10% white, blur 19px, 16px corners,
+ * no shadow) you swipe sideways, and a small pager bottom right. */
+@media (max-width: 767px) {
+    /* Inset 16px with 24px corners and 510px tall, like the other mobile
+     * bands on /light (Steffen 2026-11-27: was full-bleed and 550px). */
+    .bb { padding: 16px; }
+    .bb-card {
+        height: 510px;
+        border-radius: 24px;
+        padding: 48px 0 16px;
+        box-sizing: border-box;
+        justify-content: flex-start;
+        background: none;
+    }
+    .bb-bg { inset: 0; }
+    .bb-bg img {
+        width: 100%; height: 100%; max-width: none; margin: 0;
+        aspect-ratio: auto; object-fit: cover; object-position: 50% 50%;
+        transform: none;
+        -webkit-mask-image: none; mask-image: none;
+    }
+    .bb-card::before { background: rgba(0, 0, 0, 0.2); }
+    .bb-title {
+        padding: 0 24px; max-width: none;
+        font-size: 32px; line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .bb-panel {
+        display: flex;
+        gap: 16px;
+        margin: auto 0 0;
+        padding: 0 16px;
+        background: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-radius: 0;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 16px;
+        scrollbar-width: none;
+    }
+    .bb-panel::-webkit-scrollbar { display: none; }
+    .bb-item {
+        flex: 0 0 300px;
+        height: 270px;
+        box-sizing: border-box;
+        scroll-snap-align: start;
+        border-radius: 16px;
+        background: rgba(252, 252, 247, 0.1);
+        backdrop-filter: blur(19px);
+        -webkit-backdrop-filter: blur(19px);
+        box-shadow: none;
+        padding: 24px;
+        gap: 0;
+    }
+    .bb-icon { width: 40px; height: 40px; margin-bottom: 27px; }
+    .bb-name { font-size: 20px; line-height: 1.5; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .bb-line { font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; color: #fcfcf7; }
+    .bb-dots {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 24px 24px 0;
+    }
+    .bb .bb-dot {
+        width: 8px; height: 8px; border-radius: 100px; border: 0; padding: 0;
+        background: rgba(252, 252, 247, 0.4);
+        transition: width 0.2s, background 0.2s;
+    }
+    .bb .bb-dot[aria-current="true"] { width: 16px; background: #fff; }
+}

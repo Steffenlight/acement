@@ -14,3 +14,4 @@ dist/
 
 # working input for scripts/slice-results.py, not site content
 incoming/
+dist-ssr

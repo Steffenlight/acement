@@ -1,0 +1,249 @@
+/* Caption laid over a gallery frame, top-left.
+ *
+ * Used on the cells video, where the product name and how it is made carry
+ * more than the footage does on its own.
+ *
+ * The frame is moving footage in a narrow mid-blue range, so neither dark nor
+ * light type is safe against it on its own and there is no still corner to
+ * park in. Hence the scrim: it holds the top of the frame down far enough for
+ * white to read on every frame, and fades out before the middle so the cells
+ * themselves are untouched.
+ */
+
+.product-page-3 .gc {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    padding: clamp(16px, 2.2vw, 28px);
+    /* Sized off the footage rather than by eye. The brightest pixel in the
+     * top quarter of the frame is luminance 168, and white type needs the
+     * backdrop under 119 to clear 4.5:1. 0.34 at the foot of the caption box
+     * takes 168 down to 111, so even the small line holds on the worst frame,
+     * with headroom for footage brighter than the poster. */
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.50),
+        rgba(0, 0, 0, 0.34) 60%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    pointer-events: none;
+}
+
+.product-page-3 .gc-name {
+    display: block;
+    font-family: var(--timeline-fonts-sans);
+    font-size: clamp(20px, calc(14.35px + 1.1vw), 32px);
+    font-weight: var(--timeline-fontWeights-book);
+    line-height: 115%;
+    letter-spacing: var(--timeline-letterSpacings-tightest);
+    color: var(--timeline-colors-gray-50);
+}
+
+.product-page-3 .gc-name sup {
+    font-size: 0.55em;
+    vertical-align: super;
+    line-height: 0;
+}
+
+/* The gallery's own label setting, the one the marquee frame above uses. */
+.product-page-3 .gc-sub {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--timeline-fonts-sans);
+    font-size: 12px;
+    font-weight: var(--timeline-fontWeights-normal);
+    line-height: 18px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-variant-numeric: slashed-zero;
+    color: rgba(255, 255, 252, 0.82);
+}
+
+/* Text over the gallery's photo frames, on one shared grid (2026-11-03).
+ *
+ * Everything is measured off the tile width (cqw), so a frame looks the
+ * same in the desktop grid and the phone carousel, and the drawn frames
+ * (founder, review: 1600-wide SVG canvases) can use the same numbers:
+ *   headline   4.5cqw  (72 on the canvas)
+ *   small caps 2.4cqw  (38 on the canvas)
+ *   top line starts 10cqw from the top, last line ends 10cqw from the
+ *   bottom (160 on the canvas), all centred, mono caps.
+ */
+.product-page-3 .css-on2xdd .chakra-aspect-ratio.css-1lule79 {
+    container-type: inline-size;
+}
+
+.product-page-3 .chakra-aspect-ratio.css-1lule79 > .gh {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10cqw 8cqw;
+    pointer-events: none;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 4.5cqw;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--timeline-colors-gray-50);
+}
+
+.product-page-3 .gh-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.3cqw;
+}
+
+/* Top lines: plain headline setting, same weight and size as every other
+ * frame (2026-11-03; the bold title and small subline read as a different
+ * system). Lines stay short enough for one row at 4.5cqw: about 27 mono
+ * characters fit inside the 8cqw margins. */
+.product-page-3 .gh-title {
+    white-space: nowrap;
+}
+
+/* Clinicians' Choice badge: bottom-centre on the 10cqw line, black art on
+ * a transparent ground, for light frames. */
+.product-page-3 .gh-badge {
+    display: block;
+    width: 30cqw;
+    height: auto;
+}
+
+.product-page-3 .gh-title--name {
+    font-weight: 600;
+    margin-bottom: 3cqw;
+}
+
+.product-page-3 .gh-title sup {
+    font-size: 0.55em;
+    vertical-align: super;
+    line-height: 0;
+}
+
+.product-page-3 .gh-sub {
+    margin-top: 0.8cqw;
+    font-size: 2.4cqw;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+}
+
+/* Top scrim behind white type at the top of a pale frame (the cells
+ * frame's what-to-expect rows): same values as the pills scrim below. */
+.product-page-3 .chakra-aspect-ratio.css-1lule79 > .gh--scrim {
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.42),
+        rgba(0, 0, 0, 0.26) 30%,
+        rgba(0, 0, 0, 0) 50%
+    );
+}
+
+/* Top lines that start level with the first what-to-expect row (not its
+ * label): the label's 2.4cqw line, its 0.6cqw margin and the 2cqw row gap
+ * added to the 10cqw top. */
+.product-page-3 .chakra-aspect-ratio.css-1lule79 > .gh--rows {
+    padding-top: 15cqw;
+}
+
+.product-page-3 .gh--rows .gh-block {
+    gap: 2cqw; /* the rows' pitch, so line two lines up too */
+}
+
+/* Dark type for light photos (the tablet frame). */
+.product-page-3 .chakra-aspect-ratio.css-1lule79 > .gh--dark {
+    color: #151515;
+}
+
+/* First-90-days rows: a small-caps label, then day + phrase per row. The
+ * rows are left-aligned inside a centred block so the mono day markers
+ * stack in a column. */
+.product-page-3 .gx {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2cqw;
+}
+
+.product-page-3 .gx-label {
+    font-size: 2.4cqw;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+    margin-bottom: 0.6cqw;
+}
+
+.product-page-3 .gx-row {
+    display: flex;
+    gap: 3cqw;
+    white-space: nowrap;
+}
+
+.product-page-3 .gx-day {
+    opacity: 0.5;
+}
+
+/* Outlined pills over the cells frame (2026-11-02), on the same grid as
+ * the headlines: top edge 10cqw down, centred, headline size. White, over
+ * a top scrim. */
+.product-page-3 .chakra-aspect-ratio.css-1lule79 > .gp {
+    position: absolute;
+    inset: 0 0 auto;
+    bottom: auto;
+    /* The aspect-ratio box sizes every child to 100% height; the scrim
+       should only cover the top. */
+    height: auto;
+    z-index: 1;
+    padding: 10cqw 8cqw 22cqw;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.42),
+        rgba(0, 0, 0, 0.26) 55%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.product-page-3 .gp > .gp-inner {
+    display: flex;
+    gap: 1.5cqw;
+}
+
+.product-page-3 .gp-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2.4cqw 3.5cqw;
+    border: 1.5px solid rgba(255, 255, 252, 0.9);
+    border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 4.5cqw;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--timeline-colors-gray-50);
+}
+
+/* Dark pills on a white photo (the tablet frame): no scrim, ink outline. */
+.product-page-3 .chakra-aspect-ratio.css-1lule79 > .gp--dark {
+    background: none;
+}
+
+.product-page-3 .gp--dark .gp-pill {
+    border-color: #151515;
+    color: #151515;
+}
+
+.product-page-3 .gp-pill sup {
+    font-size: 0.6em;
+    vertical-align: super;
+    line-height: 0;
+}

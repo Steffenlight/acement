@@ -1,0 +1,68 @@
+/* Closing band, Seed home-page image card (see fat-not-muscle.css for the
+ * measured ViaCap values this reuses: 32px corners, 40/44 type, 48px pill). */
+.cs {
+    --cs-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    --cs-cream: #fcfcf7;
+    font-family: var(--cs-sans);
+    padding: 16px 16px 32px;
+}
+.cs sup { font-size: 0.6em; line-height: 0; vertical-align: super; }
+.cs-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 1408px;
+    min-height: 440px;
+    margin: 0 auto;
+    border-radius: 32px;
+    display: flex;
+    align-items: flex-end;
+    background: #8fa3b3;
+}
+.cs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; z-index: -2; }
+.cs-card::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba(30, 36, 42, 0.45) 0%, rgba(30, 36, 42, 0.18) 45%, rgba(30, 36, 42, 0) 65%);
+}
+.cs-copy { padding: 56px 64px; max-width: 780px; color: var(--cs-cream); }
+.cs .cs-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 32px; margin: 0 0 24px; padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(252, 252, 247, 0.2);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    font-size: 13px; line-height: 1; color: var(--cs-cream);
+}
+.cs-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cs-cream); }
+.cs-title { margin: 0 0 32px; font: 400 40px/44px var(--cs-sans); letter-spacing: -0.02em; color: var(--cs-cream); text-wrap: pretty; }
+.cs-title span { color: rgba(252, 252, 247, 0.62); }
+.cs-title:has(+ .cs-sub) { margin-bottom: 16px; }
+.cs-sub { margin: 0 0 32px; max-width: 440px; font: 400 18px/26px var(--cs-sans); color: rgba(252, 252, 247, 0.78); text-wrap: pretty; }
+.cs .cs-btn {
+    display: inline-flex; align-items: center; height: 48px; padding: 0 24px;
+    border-radius: 999px; background: var(--cs-cream); color: #292923;
+    font: 500 16px/1 var(--cs-sans); text-decoration: none;
+    transition: background .2s;
+}
+.cs .cs-btn:hover { background: #fff; }
+
+@media (max-width: 1200px) {
+    .cs-copy { max-width: 520px; }
+    .cs-title { font-size: 34px; line-height: 38px; }
+}
+@media (max-width: 900px) {
+    .cs-copy { padding: 48px 40px; }
+    .cs-title { font-size: 34px; line-height: 38px; }
+}
+@media (max-width: 640px) {
+    .cs { padding: 8px 8px 24px; }
+    .cs-card { min-height: 640px; border-radius: 24px; }
+    .cs-img { object-position: 72% 20%; }
+    .cs-card::before { background: linear-gradient(0deg, rgba(24, 28, 32, 0.78) 0%, rgba(24, 28, 32, 0.5) 40%, rgba(24, 28, 32, 0) 62%); }
+    .cs-copy { padding: 32px 24px 24px; }
+    .cs .cs-pill { margin-bottom: 16px; }
+    .cs-title { font-size: 28px; line-height: 30.8px; margin-bottom: 24px; }
+    .cs-title:has(+ .cs-sub) { margin-bottom: 12px; }
+    .cs-sub { font-size: 16px; line-height: 23px; margin-bottom: 24px; }
+    .cs .cs-btn { height: 44px; padding: 0 20px; font-size: 15px; }
+}

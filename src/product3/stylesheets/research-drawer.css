@@ -1,0 +1,546 @@
+/* Clinical study drawer.
+ *
+ * Shell copied from timeline.com's study drawer in behaviour and proportion,
+ * rebuilt in our tokens. The one detail worth lifting exactly is the *white*
+ * scrim: a black overlay on a paper page reads as a cookie banner and switches
+ * the page off, where a paper scrim keeps it present behind the panel.
+ *
+ * Right-side panel on desktop, bottom sheet on phones — the same split Chakra
+ * gives Timeline, and the right one here: a 720px panel on a 390px screen is
+ * just a page with extra steps.
+ *
+ * Body is one trial in three sections. Introduction: eyebrow, title, serif
+ * standfirst, three design badges, a "published in" card. Methods: serif
+ * paragraphs and three stat tiles. Results: a serif paragraph and a two-bar
+ * chart. Section headings sit over dotted rules, as Timeline's do. */
+
+.product-page-3 .rd {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.product-page-3 .rd[data-open="true"] {
+    pointer-events: auto;
+}
+
+/* Scrim ----------------------------------------------------------------- */
+
+.product-page-3 .rd-scrim {
+    position: absolute;
+    inset: 0;
+    appearance: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 252, 0.72);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity var(--timeline-transition-duration-normal, 0.2s)
+        var(--timeline-transition-easing-ease-out, ease-out);
+}
+
+.product-page-3 .rd[data-open="true"] .rd-scrim { opacity: 1; }
+
+/* Panel ----------------------------------------------------------------- */
+
+.product-page-3 .rd-panel {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    width: min(1440px, 72.5vw);
+    /* Side padding, shared with the close button so it sits on the same
+     * gutter as the content. Timeline: 55px at 1024, 82px at 1728. */
+    --rd-pad: clamp(48px, calc(24px + 3.4vw), 82px);
+    background: var(--timeline-colors-gray-50);
+    border-radius: 16px 0 0 16px;
+    box-shadow: -1px 0 0 var(--timeline-colors-blackAlpha-250);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(100%);
+    transition: transform var(--timeline-transition-duration-slow, 0.3s)
+        var(--timeline-transition-easing-ease-out, ease-out);
+}
+
+.product-page-3 .rd[data-open="true"] .rd-panel { transform: translateX(0); }
+
+/* Sticky and zero-height, so it stays put while the panel scrolls without
+ * taking up a row. It was a float before, and a float beside a grid shrinks
+ * the grid by the float's width — the content column was 95px narrower than
+ * intended and every measurement below was off by it. The svg carries the
+ * offset instead; clicks on it still reach the button. */
+.product-page-3 .rd-close {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: block;
+    width: max-content;
+    height: 0;
+    overflow: visible;
+    margin: 0 0 0 auto;
+    padding: 0;
+    appearance: none;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--timeline-colors-gray-600);
+}
+
+.product-page-3 .rd-close svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    box-sizing: content-box;
+    padding: 8px;
+    margin: calc(clamp(36px, calc(12px + 3.2vw), 76px) - 8px) calc(var(--rd-pad) - 8px) 0 0;
+}
+
+.product-page-3 .rd-inner {
+    display: grid;
+    /* The rail is 34% of the inner width, gap included: Timeline's content
+     * column starts 217px in at 1024 and 440px in at 1728. */
+    grid-template-columns: 34% 1fr;
+    gap: 0;
+    padding: clamp(140px, calc(52px + 10vw), 240px) var(--rd-pad) clamp(80px, 8vw, 140px);
+}
+
+/* Table of contents ----------------------------------------------------- */
+
+.product-page-3 .rd-toc {
+    position: sticky;
+    top: var(--timeline-space-xl);
+    align-self: start;
+}
+
+.product-page-3 .rd-toc__label {
+    margin: 0 0 var(--timeline-space-2xs);
+    font-family: var(--timeline-fonts-sans);
+    font-size: 12px;
+    font-weight: var(--timeline-fontWeights-book);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--timeline-colors-gray-600);
+}
+
+.product-page-3 .rd-toc ul { list-style: none; margin: 0; padding: 0; }
+
+/* Larger than the ingredient list needed: three entries, so each can carry
+ * the weight of a heading. */
+.product-page-3 .rd-toc__link {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 6px 0;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-lg);
+    font-weight: var(--timeline-fontWeights-book);
+    line-height: 1.2;
+    letter-spacing: var(--timeline-letterSpacings-tight);
+    color: var(--timeline-colors-blackAlpha-500);
+    transition: color var(--timeline-transition-duration-fast, 0.15s);
+}
+
+.product-page-3 .rd-toc__link:hover { color: var(--timeline-colors-gray-600); }
+
+.product-page-3 .rd-toc__link[aria-current="true"] {
+    color: var(--timeline-colors-gray-600);
+}
+
+/* Introduction ---------------------------------------------------------- */
+
+.product-page-3 .rd-eyebrow {
+    margin: 0 0 var(--timeline-space-2xs);
+    font-family: var(--timeline-fonts-sans);
+    font-size: 12px;
+    font-weight: var(--timeline-fontWeights-book);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--timeline-colors-blackAlpha-600);
+}
+
+.product-page-3 .rd-eyebrow b {
+    font-weight: inherit;
+    color: var(--timeline-colors-gray-600);
+}
+
+.product-page-3 .rd-title {
+    margin: 0 0 var(--timeline-space-2xs);
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-3xl);
+    font-weight: var(--timeline-fontWeights-book);
+    line-height: 110%;
+    letter-spacing: var(--timeline-letterSpacings-tightest);
+    color: var(--timeline-colors-gray-600);
+}
+
+/* The one-line result. Sans here, as Timeline has it: the serif is saved for
+ * the method and result paragraphs further down. */
+.product-page-3 .rd-standfirst {
+    margin: 0 0 var(--timeline-space-m);
+    font-family: var(--timeline-fonts-sans);
+    font-weight: var(--timeline-fontWeights-normal);
+    font-size: var(--timeline-fontSizes-md);
+    line-height: 150%;
+    color: var(--timeline-colors-blackAlpha-700);
+}
+
+/* Three design badges, icon then label, on one line. */
+.product-page-3 .rd-design {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--timeline-space-3xs) var(--timeline-space-m);
+    list-style: none;
+    margin: 0 0 var(--timeline-space-m);
+    padding: 0;
+}
+
+.product-page-3 .rd-design__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--timeline-fonts-sans);
+    font-size: 12px;
+    font-weight: var(--timeline-fontWeights-book);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--timeline-colors-gray-600);
+}
+
+.product-page-3 .rd-design__item svg { width: 20px; height: 20px; flex: none; }
+
+/* The "published in" card. Tinted panel, paper icon, journal wordmark and a
+ * two-line blurb. */
+.product-page-3 .rd-published {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: var(--timeline-space-4xs);
+    align-items: center;
+    padding: var(--timeline-space-sm) var(--timeline-space-sm) var(--timeline-space-sm) var(--timeline-space-m);
+    background: var(--timeline-colors-gray-100);
+    border-radius: var(--timeline-radii-base);
+}
+
+.product-page-3 .rd-published__icon {
+    width: 108px;
+    height: 100px;
+}
+
+/* 100px of a 100-unit viewBox puts the document itself at 64x80, Timeline's
+ * size, with the seals spilling into the margin around it. */
+.product-page-3 .rd-published__icon img { width: 100px; height: 100px; display: block; margin: 0 auto; }
+
+.product-page-3 .rd-published__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    margin: 4px 0 var(--timeline-space-3xs);
+    font-family: var(--timeline-fonts-sans);
+    font-size: 12px;
+    font-weight: var(--timeline-fontWeights-book);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--timeline-colors-gray-600);
+}
+
+.product-page-3 .rd-published__journal {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--timeline-fontSizes-xs);
+    font-weight: var(--timeline-fontWeights-medium, 500);
+    letter-spacing: var(--timeline-letterSpacings-tightest);
+    text-transform: none;
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-page-3 .rd-published__journal svg { width: 14px; height: 14px; }
+
+/* Journal logo in place of the wordmark: the black "issn" letters only,
+ * sized like Timeline's one-line Cell Reports Medicine wordmark. */
+.product-page-3 .rd-published__logo { height: 16px; width: auto; display: block; }
+
+/* The logo has no descenders, so its bottom edge is the letters' baseline.
+ * Baseline-align it with the label instead of centring the box, which
+ * centres on the dot of the "i" and leaves the letters sitting low. */
+.product-page-3 .rd-published__label:has(.rd-published__logo) { align-items: baseline; }
+
+.product-page-3 a.rd-published__journal:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.product-page-3 .rd-published__blurb {
+    margin: 0 0 var(--timeline-space-4xs);
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-2xs);
+    line-height: 150%;
+    color: var(--timeline-colors-gray-600);
+}
+
+/* Sections -------------------------------------------------------------- */
+
+.product-page-3 .rd-section {
+    /* Timeline: 46px above a section heading at 1024, about 75px at 1728. */
+    margin-top: clamp(40px, 4.4vw, 80px);
+    scroll-margin-top: var(--timeline-space-sm);
+}
+
+.product-page-3 .rd-heading {
+    margin: 0 0 var(--timeline-space-2xs);
+    padding-bottom: var(--timeline-space-2xs);
+    border-bottom: 1px dotted var(--timeline-colors-blackAlpha-400);
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-lg);
+    font-weight: var(--timeline-fontWeights-book);
+    line-height: 1.2;
+    letter-spacing: var(--timeline-letterSpacings-tight);
+    color: var(--timeline-colors-gray-600);
+}
+
+/* The serif, as the rest of the product column uses it. */
+.product-page-3 .rd-prose {
+    margin: 0 0 var(--timeline-space-2xs);
+    font-family: var(--timeline-fonts-serif);
+    font-weight: 360;
+    font-size: clamp(18px, calc(15.5px + 0.46vw), 24px);
+    line-height: 135%;
+    color: var(--timeline-colors-gray-600);
+}
+
+/* Three stat tiles under the methods. */
+.product-page-3 .rd-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--timeline-space-3xs);
+    margin: var(--timeline-space-sm) 0 0;
+}
+
+.product-page-3 .rd-stat {
+    padding: var(--timeline-space-2xs);
+    background: var(--timeline-colors-gray-100);
+    border-radius: var(--timeline-radii-base);
+}
+
+.product-page-3 .rd-stat dt {
+    margin: 0 0 var(--timeline-space-2xs);
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-2xs);
+    line-height: 130%;
+    color: var(--timeline-colors-gray-600);
+}
+
+.product-page-3 .rd-stat dd {
+    margin: 0;
+    white-space: nowrap;
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-lg);
+    font-weight: var(--timeline-fontWeights-book);
+    line-height: 1;
+    letter-spacing: var(--timeline-letterSpacings-tightest);
+    font-variant-numeric: slashed-zero tabular-nums;
+    color: var(--timeline-colors-gray-600);
+}
+
+/* Results chart --------------------------------------------------------- */
+
+.product-page-3 .rd-chart {
+    margin: var(--timeline-space-sm) 0 0;
+    padding: var(--timeline-space-sm) var(--timeline-space-2xs) var(--timeline-space-2xs);
+    background: var(--timeline-colors-gray-100);
+    border-radius: var(--timeline-radii-base);
+}
+
+.product-page-3 .rd-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 720px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.product-page-3 .rd-chart__grid {
+    stroke: var(--timeline-colors-blackAlpha-250);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+}
+
+.product-page-3 .rd-chart__base {
+    stroke: var(--timeline-colors-gray-600);
+    stroke-width: 1;
+}
+
+.product-page-3 .rd-chart__bar {
+    fill: var(--timeline-colors-gray-50);
+    stroke: var(--timeline-colors-gray-600);
+    stroke-width: 1;
+}
+
+.product-page-3 .rd-chart__bar[data-accent="true"] {
+    fill: var(--timeline-colors-red-300);
+    stroke: var(--timeline-colors-red-300);
+}
+
+.product-page-3 .rd-chart__brace {
+    fill: none;
+    stroke: var(--timeline-colors-gray-600);
+    stroke-width: 1;
+}
+
+.product-page-3 .rd-chart__headline {
+    font-family: var(--timeline-fonts-sans);
+    font-size: 30px;
+    font-weight: var(--timeline-fontWeights-book);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    fill: var(--timeline-colors-gray-600);
+}
+
+.product-page-3 .rd-chart__tick {
+    font-family: var(--timeline-fonts-sans);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    fill: var(--timeline-colors-blackAlpha-600);
+}
+
+.product-page-3 .rd-chart__axis {
+    font-family: var(--timeline-fonts-sans);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    fill: var(--timeline-colors-blackAlpha-700);
+}
+
+.product-page-3 .rd-chart__legend {
+    display: flex;
+    justify-content: center;
+    gap: var(--timeline-space-sm);
+    margin-top: var(--timeline-space-3xs);
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-3xs);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--timeline-colors-gray-600);
+}
+
+.product-page-3 .rd-chart__key {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-page-3 .rd-chart__key i {
+    width: 18px;
+    height: 12px;
+    border: 1px solid var(--timeline-colors-gray-600);
+    background: var(--timeline-colors-gray-50);
+}
+
+.product-page-3 .rd-chart__key[data-accent="true"] i {
+    background: var(--timeline-colors-red-300);
+    border-color: var(--timeline-colors-red-300);
+}
+
+/* Foot ------------------------------------------------------------------ */
+
+.product-page-3 .rd-foot {
+    margin: var(--timeline-space-xl) 0 0;
+    padding-top: var(--timeline-space-2xs);
+    border-top: 1px solid var(--timeline-colors-blackAlpha-250);
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-2xs);
+    line-height: 160%;
+    color: var(--timeline-colors-blackAlpha-700);
+    max-width: 68ch;
+}
+
+/* Trigger --------------------------------------------------------------- */
+
+.product-page-3 .rd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    border: 0;
+    background: none;
+    margin: 0;
+    padding: 0 0 2px;
+    cursor: pointer;
+    font-family: var(--timeline-fonts-sans);
+    font-size: var(--timeline-fontSizes-2xs);
+    font-weight: var(--timeline-fontWeights-book);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--timeline-colors-gray-600);
+    border-bottom: 1px solid var(--timeline-colors-blackAlpha-250);
+    transition: border-color var(--timeline-transition-duration-fast, 0.15s);
+}
+
+.product-page-3 .rd-trigger:hover { border-bottom-color: var(--timeline-colors-gray-600); }
+
+.product-page-3 .rd-trigger svg { width: 14px; height: 14px; flex: none; }
+
+/* Phones ---------------------------------------------------------------- */
+
+/* Must stay at the END of this file — same specificity as the rules above,
+ * so it only wins on order. */
+@media screen and (max-width: 760px) {
+    .product-page-3 .rd-panel {
+        inset: auto 0 0 0;
+        width: 100%;
+        /* dvh, not vh: iOS counts its browser bars in vh, which pushed the
+         * top of the sheet, close button included, under the address bar. */
+        height: 92vh;
+        height: 88dvh;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -1px 0 var(--timeline-colors-blackAlpha-250);
+        transform: translateY(100%);
+    }
+
+    .product-page-3 .rd[data-open="true"] .rd-panel { transform: translateY(0); }
+
+    .product-page-3 .rd-inner {
+        grid-template-columns: 1fr;
+        gap: var(--timeline-space-sm);
+        padding: var(--timeline-space-sm) var(--timeline-space-sm) var(--timeline-space-xl);
+    }
+
+    .product-page-3 .rd-close svg { margin: 8px 8px 0 0; }
+
+    /* Horizontal, scrollable, and no longer sticky: a vertical rail above the
+     * content would push the first section off the screen on open. */
+    .product-page-3 .rd-toc {
+        position: static;
+        margin-inline: calc(var(--timeline-space-sm) * -1);
+        padding-inline: var(--timeline-space-sm);
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .product-page-3 .rd-toc::-webkit-scrollbar { display: none; }
+
+    .product-page-3 .rd-toc ul {
+        display: flex;
+        gap: var(--timeline-space-sm);
+    }
+
+    .product-page-3 .rd-toc__link { white-space: nowrap; font-size: var(--timeline-fontSizes-sm); }
+
+    .product-page-3 .rd-published {
+        grid-template-columns: 72px 1fr;
+        padding-left: var(--timeline-space-3xs);
+    }
+
+    .product-page-3 .rd-published__icon { width: 72px; height: 72px; }
+
+    .product-page-3 .rd-published__icon img { width: 72px; height: 72px; }
+
+    .product-page-3 .rd-stats { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-page-3 .rd-scrim,
+    .product-page-3 .rd-panel { transition-duration: 0.01ms; }
+}

@@ -1,0 +1,79 @@
+/* Review section in Seed's layout (SeedReviews.tsx). Our ink #292923 in
+ * place of Seed's green, amber stars, thin grey rules. */
+.sr { --sr-ink: #292923; --sr-soft: rgba(41, 41, 35, 0.62); --sr-rule: #e6e5df; --sr-star: #E8A94B;
+      color: var(--sr-ink); max-width: 1180px; margin: 0 auto; padding: 8px 0 24px; font-family: inherit; }
+.sr button { font: inherit; color: inherit; cursor: pointer; }
+
+.sr-heading { text-align: center; font-size: clamp(30px, 3vw, 40px); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 32px; }
+
+.sr-score { display: flex; justify-content: center; align-items: center; gap: 44px; flex-wrap: wrap; }
+.sr-avg { display: flex; align-items: center; gap: 14px; }
+.sr-avg__num { font-size: 56px; line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+.sr-avg__meta { display: flex; flex-direction: column; gap: 4px; font-size: 16px; }
+.sr-divider { width: 1px; align-self: stretch; min-height: 120px; background: var(--sr-rule); }
+.sr-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.sr-bars button { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 2px 6px; border-radius: 6px; font-size: 14px; }
+.sr-bars button:hover { background: rgba(0,0,0,.04); }
+.sr-bars button[aria-pressed="true"] { background: rgba(0,0,0,.06); }
+.sr-bars__n { width: 10px; text-align: right; }
+.sr-bars__track { width: 160px; height: 6px; border-radius: 999px; background: #ecebe6; overflow: hidden; }
+.sr-bars__track span { display: block; height: 100%; background: var(--sr-ink); border-radius: 999px; }
+.sr-bars__count { min-width: 44px; text-align: left; font-variant-numeric: tabular-nums; }
+.sr-star { color: var(--sr-star); flex: 0 0 auto; }
+.sr-star--off { color: #e2e0d8; }
+.sr-stars { display: inline-flex; gap: 2px; }
+.sr-recommend { text-align: center; margin: 18px 0 0; font-size: 14px; color: var(--sr-soft); }
+
+.sr-summary-wrap { max-width: 860px; margin: 32px auto 0; }
+.sr-summary-wrap .rv-summary { margin: 0; }
+
+.sr-tools { margin-top: 48px; scroll-margin-top: 140px; }
+.sr-search { display: flex; align-items: center; gap: 10px; width: min(360px, 100%); height: 42px; padding: 0 14px; border: 1px solid var(--sr-rule); background: #fff; color: var(--sr-soft); }
+.sr-search input { flex: 1; border: 0; outline: none; background: none; font: inherit; font-size: 15px; color: var(--sr-ink); }
+.sr-topics__label { margin: 26px 0 14px; font-size: 16px; font-weight: 500; }
+.sr-topics-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--sr-rule); }
+.sr-topics { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sr-topics button { background: #fff; border: 1px solid var(--sr-rule); padding: 8px 15px; font-size: 14px; }
+.sr-topics button:hover { border-color: #c9c7bf; }
+.sr-topics button[aria-pressed="true"] { background: var(--sr-ink); border-color: var(--sr-ink); color: #fff; }
+.sr-topics .sr-topics__more { background: none; border: 0; padding: 8px 4px; text-decoration: underline; font-weight: 500; }
+.sr-sort { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+.sr-sort select { border: 0; background: none; font: inherit; color: var(--sr-ink); cursor: pointer; }
+
+.sr-status { margin: 18px 0 0; font-size: 14px; color: var(--sr-soft); display: flex; gap: 12px; align-items: center; }
+.sr-status button { background: none; border: 0; padding: 0; text-decoration: underline; color: var(--sr-ink); }
+
+.sr-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 30px 0; border-bottom: 1px solid var(--sr-rule); }
+.sr-who { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+.sr-name { font-size: 16px; }
+.sr-verified { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--sr-soft); }
+.sr-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sr-title { margin: 4px 0 0; font-size: 16px; font-weight: 500; line-height: 1.35; }
+.sr-text { margin: 0; font-size: 16px; line-height: 1.55; white-space: pre-line; max-width: 78ch; }
+.sr-more { background: none; border: 0; padding: 0 0 0 6px; text-decoration: underline; font-size: 15px; }
+.sr-helpful { align-self: flex-end; display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--sr-soft); margin-top: 6px; }
+.sr-helpful button { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0; color: var(--sr-ink); font-size: 14px; }
+.sr-helpful button[aria-pressed="true"] { font-weight: 600; }
+
+.sr-pages { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 32px; }
+.sr-pages button { min-width: 36px; height: 36px; border-radius: 999px; border: 1px solid transparent; background: none; font-size: 15px; }
+.sr-pages button[aria-current="page"] { border-color: var(--sr-ink); }
+.sr-pages button:disabled { opacity: .3; cursor: default; }
+.sr-ellipsis { padding: 0 4px; color: var(--sr-soft); }
+.sr-write { text-align: center; margin: 28px 0 0; font-size: 15px; }
+.sr-write a { color: var(--sr-ink); text-decoration: underline; }
+
+@media (max-width: 767px) {
+    .sr-heading { margin-bottom: 24px; }
+    .sr-score { gap: 22px; flex-direction: column; }
+    .sr-divider { display: none; }
+    .sr-bars__track { width: 140px; }
+    /* From Seed at 375px (2026-11-24): four topic chips before "Show more",
+     * sort on the right, "Verified" under the name, helpful votes right. */
+    .sr-row { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+    .sr-who { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .sr-topics-row { flex-direction: column; align-items: stretch; }
+    .sr-topics--short button:not(.sr-topics__more):nth-child(n+5) { display: none; }
+    .sr-sort { align-self: flex-end; }
+    .sr-helpful { align-self: flex-end; }
+}

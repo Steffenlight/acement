@@ -1,0 +1,180 @@
+/* One section system for /light (2026-10-28). Loaded last, so it wins.
+ *
+ * The sections were built one at a time and drifted: four title styles,
+ * three left margins, top spacing from 0 to ~160px, and four near-blacks.
+ * This file pulls them onto one set of values without touching each
+ * section's own stylesheet:
+ *
+ *   - Section titles: uppercase mono, 36px desktop / 24px mobile, left-aligned
+ *   - Left margin: 40px desktop / 16px mobile
+ *   - Vertical rhythm: 96px top and bottom desktop / 64px mobile
+ *   - Dark sections: #151515. Pure #000 stays for buttons and the LIGHT strip
+ *
+ * Full-screen bands (90-day slider, founder, benefits) keep their own
+ * vertical spacing, since they fill the viewport rather than sit in the flow.
+ */
+
+.product-page-3 {
+    --ss-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --ss-title: clamp(24px, 2.5vw, 36px);
+    --ss-gutter: 40px;
+    --ss-space: 96px;
+    --ss-dark: #151515;
+}
+
+/* 1. One title style -------------------------------------------------- */
+
+.product-page-3 .nds-title,
+.product-page-3 .vr-title,
+.product-page-3 .ct-title,
+.product-page-3 .gb-title,
+.product-page-3 h2.css-1x2urt9 {
+    font-family: var(--ss-mono);
+    font-size: var(--ss-title);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+/* Room for the larger title on the 90-day photo: two lines, not three. */
+.product-page-3 .nds-title {
+    max-width: 600px;
+}
+
+/* The guarantee heading is a title plus a sentence in one h2. Only the lead
+   takes the title style; the rest drops to its own line as body copy. */
+.product-page-3 .gb-title-lead,
+.product-page-3 .gb-title-rest {
+    display: block;
+}
+
+.product-page-3 .gb-title-rest {
+    max-width: 34ch;
+    margin-top: 14px;
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* 2. One left edge ----------------------------------------------------- */
+
+.product-page-3 .ct-title {
+    text-align: left;
+}
+
+.product-page-3 .vr {
+    --vr-gutter: var(--ss-gutter);
+}
+
+.product-page-3 .founder-highlights {
+    padding-left: var(--ss-gutter);
+    padding-right: var(--ss-gutter);
+}
+
+.product-page-3 .founder-highlights__title {
+    top: var(--ss-gutter);
+    left: var(--ss-gutter);
+}
+
+/* 4. One vertical rhythm ----------------------------------------------- */
+
+.product-page-3 .vr,
+.product-page-3 .ct {
+    padding-top: var(--ss-space);
+    padding-bottom: var(--ss-space);
+}
+
+/* 5. One dark ---------------------------------------------------------- */
+
+.product-page-3 .nds,
+.product-page-3 .founder-highlights,
+.product-page-3 .brand-trust,
+.product-page-3 .lab-testing,
+.product-page-3 .lab-testing__ticks,
+.product-page-3 .vt {
+    background-color: var(--ss-dark);
+}
+
+/* Phones --------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+    .product-page-3 {
+        --ss-gutter: 16px;
+        --ss-space: 64px;
+    }
+
+    .product-page-3 .founder-highlights {
+        padding-left: var(--ss-gutter);
+        padding-right: var(--ss-gutter);
+    }
+}
+
+/* Breathing room (2026-10-29). The dark and photo bands are inset from the
+   page edges and separated by a white gap, so each reads as its own framed
+   block instead of running edge to edge into the next one. Margins between
+   siblings collapse, so the gap between two framed bands is one --ss-frame. */
+
+.product-page-3 {
+    --ss-frame: 32px;
+}
+
+.product-page-3 .nds,
+.product-page-3 .vr,
+.product-page-3 .founder-highlights,
+.product-page-3 .ct,
+.product-page-3 .brand-trust,
+.product-page-3 .lab-testing,
+.product-page-3 .vt,
+.product-page-3 .section--press-marquee {
+    margin-top: var(--ss-frame);
+    margin-bottom: var(--ss-frame);
+}
+
+.product-page-3 .nds,
+.product-page-3 .founder-highlights,
+.product-page-3 .ct,
+.product-page-3 .brand-trust,
+.product-page-3 .lab-testing,
+.product-page-3 .vt {
+    width: auto;
+    margin-left: var(--ss-frame);
+    margin-right: var(--ss-frame);
+}
+
+/* The light sections get the same frame: inset by the same amount, as white
+   cards with a hairline border on the off-white page, so light and dark
+   blocks share one rhythm. The FAQ is left out: it already sits in its own
+   grey box, and a second frame around it read as doubled. */
+.product-page-3 .vr,
+.product-page-3 .section--product-reviews {
+    width: auto;
+    margin: var(--ss-frame);
+    background: #fff;
+    border: 1px solid #ececec;
+}
+
+.product-page-3 .section--product-reviews {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+@media (max-width: 767px) {
+    .product-page-3 {
+        --ss-frame: 10px;
+    }
+
+    .product-page-3 .section--product-reviews {
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+}
+
+/* /light: the gutter around the shared footer's video card matches the dark
+   sections. The card itself is styled in stylesheets/site-footer.css. */
+
+.light-footer footer {
+    background: #151515;
+}

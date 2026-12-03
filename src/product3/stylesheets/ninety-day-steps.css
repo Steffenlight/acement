@@ -1,0 +1,240 @@
+/* Day 7 / 30 / 90 slider in the systemlabs.com style.
+ *
+ * Full-screen photo, darkened towards the panel side, and one frosted panel
+ * with the lab-testing band's details: mono tabs with a ▶ marker, a 1px
+ * #747474 border, 20px blur, and the three progress bars. Scoped under
+ * .product-page-3 to outrank the captured page's own resets.
+ */
+
+.product-page-3 .nds {
+    --nds-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --nds-bracket: #747474;
+    --nds-stone: #ccc;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 40px;
+    overflow: hidden;
+    background: #1a1410;
+    color: #fff;
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+}
+
+.product-page-3 .nds-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.product-page-3 .nds-bg picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.product-page-3 .nds-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+/* Dark on the left and bottom, where the title and panel sit */
+.product-page-3 .nds-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 45%);
+}
+
+.product-page-3 .nds-title {
+    position: relative;
+    align-self: flex-start;
+    margin: 0;
+    padding: 14px 16px 18px;
+    max-width: 380px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    font-family: var(--nds-mono);
+    font-size: clamp(18px, 1.7vw, 24px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+/* Frosted panel */
+.product-page-3 .nds-panel {
+    position: relative;
+    width: min(560px, 100%);
+    border: 1px solid var(--nds-bracket);
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.product-page-3 .nds-tabs {
+    display: flex;
+    gap: 24px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(116, 116, 116, 0.6);
+}
+
+.product-page-3 .nds-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--nds-stone);
+    font-family: var(--nds-mono);
+    font-size: 15px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.product-page-3 .nds-tab:hover { color: rgba(255, 255, 255, 0.7); }
+.product-page-3 .nds-tab.is-active { color: #fff; }
+
+.product-page-3 .nds-marker {
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid #fff;
+    opacity: 0;
+}
+
+.product-page-3 .nds-tab:hover .nds-marker { opacity: 0.3; }
+.product-page-3 .nds-tab.is-active .nds-marker { opacity: 1; }
+
+/* Sliding content */
+.product-page-3 .nds-viewport {
+    overflow: hidden;
+}
+
+.product-page-3 .nds-track {
+    display: flex;
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.product-page-3 .nds-slide {
+    flex: 0 0 100%;
+    padding: 28px 20px 36px;
+}
+
+.product-page-3 .nds-heading {
+    margin: 0 0 18px;
+    font-family: var(--nds-mono);
+    font-size: clamp(24px, 2.6vw, 36px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.product-page-3 .nds-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--nds-stone);
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+/* Progress bars, sitting on the panel's bottom edge */
+.product-page-3 .nds-progress {
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px;
+    border: 1px solid var(--nds-bracket);
+    background: #000;
+    transform: translateX(-50%);
+}
+
+.product-page-3 .nds-bar {
+    position: relative;
+    width: 15px;
+    height: 3px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.3);
+    transition: width 0.3s;
+}
+
+.product-page-3 .nds-bar.is-active { width: 50px; }
+
+.product-page-3 .nds-fill {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform-origin: left;
+    animation: nds-progress-fill 6000ms linear forwards;
+}
+
+@keyframes nds-progress-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-page-3 .nds-track { transition: none; }
+    .product-page-3 .nds-fill { animation: none; transform: scaleX(1); }
+}
+
+/* Phones: the photo stays behind everything, as on desktop, but the band is
+   shorter than the screen. A portrait-height band would crop the landscape
+   photo down to bare skin; at 520px tall about 60% of its width shows. The
+   photo always fills the band's height, so every pixel taken off the gap
+   between title and panel widens the view. */
+@media (max-width: 767px) {
+    .product-page-3 .nds {
+        min-height: 520px;
+        padding: 16px;
+    }
+
+    .product-page-3 .nds-bg img {
+        object-position: center bottom;
+    }
+
+    .product-page-3 .nds-bg::after {
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .product-page-3 .nds-title {
+        max-width: 260px;
+        padding: 10px 12px 12px;
+        font-size: 15px;
+    }
+
+    .product-page-3 .nds-tabs {
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .product-page-3 .nds-tab {
+        font-size: 13px;
+    }
+
+    .product-page-3 .nds-slide {
+        padding: 22px 16px 30px;
+    }
+
+    .product-page-3 .nds-lines {
+        font-size: 15px;
+    }
+}

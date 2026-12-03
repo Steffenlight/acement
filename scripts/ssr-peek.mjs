@@ -1,0 +1,6 @@
+const m = await import(process.cwd() + '/dist-ssr/entry-server.js')
+const h = await m.render('/light')
+const i = h.indexOf('<body')
+console.log('PREFIX', h.slice(0, i).replace(/></g, '>\n<'))
+console.log('BODYSTART', h.slice(i, i + 300))
+console.log('END', h.slice(-300))

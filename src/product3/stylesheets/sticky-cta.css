@@ -1,0 +1,162 @@
+/* Sticky bottom CTA.
+ *
+ * Restyled on 2026-10-28 to match the systemlabs-style sections: square
+ * corners, no border (a soft shadow only), mono caps throughout, and a pure black square
+ * button. On phones the guarantee stays on one line. Layout and behaviour are Timeline's, below.
+ *
+ * Every value here was read off get.timeline.com/lp/muscle-meta's bar at
+ * 1024px: a fixed strip with 32px clear all round, an 800px pill on paper
+ * with a 6px radius and a three-layer shadow, 16px inside it (24px on the
+ * left), the badge and guarantee at 12px medium, the terms at 12px in 54%
+ * black, and a 36px ink button with 12px caps at 0.1em. */
+
+.product-page-3 .sc {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    padding: var(--timeline-space-m);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(150px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    will-change: transform;
+}
+
+.product-page-3 .sc[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+/* Pill ------------------------------------------------------------------ */
+
+.product-page-3 .sc-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--timeline-space-2xs);
+    width: 100%;
+    max-width: 800px;
+    padding: var(--timeline-space-2xs) var(--timeline-space-2xs) var(--timeline-space-2xs) var(--timeline-space-sm);
+    background: #fff;
+    border-radius: 0;
+    /* Soft lift, not a frame, so the white bar holds over white sections. */
+    box-shadow:
+        0 6px 24px rgba(0, 0, 0, 0.08),
+        0 1px 4px rgba(0, 0, 0, 0.06);
+    --sc-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.product-page-3 .sc-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-width: 0;
+}
+
+.product-page-3 .sc-guarantee {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-family: var(--sc-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #151515;
+    white-space: nowrap;
+}
+
+.product-page-3 .sc-seal {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: #151515;
+}
+
+.product-page-3 .sc-terms {
+    margin: 0;
+    font-family: var(--sc-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #8a8a8a;
+    white-space: pre;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Button ---------------------------------------------------------------- */
+
+.product-page-3 .sc-button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 8px 16px;
+    appearance: none;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    cursor: pointer;
+    font-family: var(--sc-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #fff;
+    transition: background-color var(--timeline-transition-duration-fast, 0.15s);
+}
+
+.product-page-3 .sc-button:hover { background: #333; }
+
+/* Phones ---------------------------------------------------------------- */
+
+@media screen and (max-width: 760px) {
+    .product-page-3 .sc { padding: var(--timeline-space-2xs); }
+
+    .product-page-3 .sc-pill {
+        gap: var(--timeline-space-3xs);
+        padding: var(--timeline-space-3xs) var(--timeline-space-3xs) var(--timeline-space-3xs) var(--timeline-space-2xs);
+    }
+
+    /* The terms line goes; the guarantee and the button are what fit. The
+     * guarantee may still wrap to two lines beside the button on the
+     * narrowest phones, which beats running underneath it. */
+    .product-page-3 .sc-terms { display: none; }
+
+    .product-page-3 .sc-copy { flex: 1 1 auto; }
+
+    /* One line beside the button: smaller type and tighter tracking rather
+     * than a wrap. */
+    .product-page-3 .sc-guarantee {
+        gap: 6px;
+        font-size: 11px;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+    }
+
+    .product-page-3 .sc-seal {
+        width: 14px;
+        height: 14px;
+    }
+
+    .product-page-3 .sc-button {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .product-page-3 .sc-seal { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-page-3 .sc { transition-duration: 0.01ms; }
+}

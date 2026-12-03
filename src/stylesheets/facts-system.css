@@ -1,0 +1,461 @@
+/* Reviews strip + facts section, restyled to match the systemlabs.com hero:
+   mono uppercase statement, tablet rising from the page, four benefits around it. */
+
+.section--reviews-overview-carousel,
+.fs-facts {
+    --fs-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --fs-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    --fs-grey: #747474;
+    --fs-line: rgba(0, 0, 0, 0.6);
+}
+
+/* Reviews strip: mono */
+.section--reviews-overview-carousel p,
+.section--reviews-overview-carousel a,
+.section--reviews-overview-carousel span {
+    font-family: var(--fs-mono) !important;
+    letter-spacing: 0.02em !important;
+}
+
+/* Strip kept to stars, review count and the rolling quotes, on one line with
+   even space above and below. */
+.section--reviews-overview-carousel {
+    padding-block: 14px;
+}
+.section--reviews-overview-carousel .css-1kaj2z2 {
+    align-items: center;
+    margin-block: 0 !important;
+}
+.section--reviews-overview-carousel .reviews-overview {
+    gap: 10px !important;
+    white-space: nowrap;
+}
+.section--reviews-overview-carousel .css-59q361 {
+    text-decoration: none !important;
+    border-bottom: 0 !important;
+}
+
+/* The captured grid's row gap stacked on top of every margin below, which is
+   what pushed the button so far from the note. Spacing lives in the margins. */
+.fs-facts .css-qeh7q3 {
+    row-gap: 0 !important;
+}
+
+/* Corner label, as .hnd-heading and .hcm-title. Solid here: their 50% black over
+   this white page turns mid-grey and the white type gets hard to read. */
+.fs-facts {
+    position: relative;
+}
+.fs-label {
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    left: 20px;
+    margin: 0;
+    padding: 10px;
+    background: #000;
+    font-family: var(--fs-mono);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* Lead statement */
+.fs-facts .css-idi58q {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+    gap: 44px !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-top: clamp(48px, 5.5vw, 80px);
+}
+.fs-facts .css-2cr9mn {
+    display: block !important; /* the captured sheet hides it on phones */
+    /* Air below keeps the headline off the tablet (2026-11-10). */
+    max-width: 860px;
+    margin: 0 auto clamp(40px, 5vw, 72px);
+}
+.fs-facts .css-1v3m2dw {
+    font-family: var(--fs-mono) !important;
+    font-size: clamp(18px, 1.65vw, 24px) !important;
+    font-weight: 400 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase;
+    color: #000 !important;
+    text-wrap: balance;
+    /* One sentence in a narrow measure (2026-11-10): the forced break left a
+       second line far wider than the first. ch is measured in this element's
+       own mono, so 34ch is ~34 characters a line, and balance turns the
+       sentence into three even lines. */
+    max-width: 34ch;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+.fs-eyebrow {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--fs-grey);
+}
+.fs-eyebrow sup {
+    font-size: 0.6em;
+    vertical-align: super;
+}
+.fs-ingredient {
+    font-weight: 400;
+    white-space: nowrap;
+    color: #000;
+}
+.fs-ingredient sup {
+    font-size: 0.5em;
+    vertical-align: super;
+}
+
+/* Stage: the tablet in the middle, one stat at each corner. The tablet sits
+   over the grid's open centre, so the row gap sets how much room it gets. */
+.fs-stage {
+    position: relative;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 1180px;
+    margin: clamp(32px, 3.5vw, 48px) auto 0;
+}
+
+/* Tablet on its plate. The file's edge is transparent and its surface is the page colour,
+   so it reads as rising out of the page. Keep it on the #FFFFFC background. */
+.fs-tablet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    display: block;
+    width: clamp(260px, 27vw, 380px);
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* Benefits: no frames, a title and text split by one line */
+.fs-facts .css-tevdxy {
+    position: relative;
+    z-index: 1;
+    grid-template-columns: repeat(2, minmax(0, 300px)) !important;
+    justify-content: space-between;
+    /* Keeps the cells' centres, and so the leader lines, level with the plate. */
+    row-gap: clamp(110px, 11.7vw, 169px) !important;
+    column-gap: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+/* Dotted line from each cell to the plate's edge, on large screens only. It lives
+   inside the separator and pivots on its inner end, so the two always join. Both
+   dot patterns start at the join, which leaves a dot on each side of the corner. */
+.fs-leader {
+    display: none;
+    position: absolute;
+    top: 0;
+    width: 150px;
+    height: 1px;
+}
+.fs-leader::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #000;
+}
+.fs-facts .css-1pdl5pd:nth-child(odd) .fs-leader {
+    left: 100%;
+    transform-origin: left center;
+    background: repeating-linear-gradient(90deg, var(--fs-line) 0 1px, transparent 1px 4px);
+}
+.fs-facts .css-1pdl5pd:nth-child(odd) .fs-leader::after { right: 0; }
+.fs-facts .css-1pdl5pd:nth-child(even) .fs-leader {
+    right: 100%;
+    transform-origin: right center;
+    background: repeating-linear-gradient(270deg, var(--fs-line) 0 1px, transparent 1px 4px);
+}
+.fs-facts .css-1pdl5pd:nth-child(even) .fs-leader::after { left: 0; }
+.fs-facts .fact-1 .fs-leader,
+.fs-facts .fact-4 .fs-leader { transform: rotate(29deg); }
+.fs-facts .fact-2 .fs-leader,
+.fs-facts .fact-3 .fs-leader { transform: rotate(-29deg); }
+
+@media (min-width: 1200px) {
+    .fs-leader { display: block; }
+    /* The last benefit wraps to two lines, which drops the stage's centre below the
+       midpoint of the two rows of lines. This puts the plate back on that midpoint,
+       so the four dots sit evenly around it. */
+    .fs-tablet { top: calc(50% - 7px); }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+    .fs-facts .css-tevdxy {
+        grid-template-columns: repeat(2, minmax(0, 230px)) !important;
+    }
+}
+
+/* Opens the study drawer. Same black block as the sticky bar's Start today. */
+.fs-study {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(32px, 3.5vw, 48px);
+}
+.fs-study-button {
+    padding: 15px 24px;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    font-family: var(--fs-mono);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+}
+.fs-study-button:hover {
+    opacity: 0.75;
+}
+.fs-study-button:focus-visible {
+    outline: 1px solid #000;
+    outline-offset: 3px;
+}
+
+/* Space under the stage matches the space over the headline. */
+.fs-facts + .hnd {
+    margin-top: clamp(48px, 5.5vw, 80px) !important;
+}
+
+.fs-facts .css-1pdl5pd {
+    position: relative;
+    padding: 0 !important;
+}
+.fs-facts .css-1x2urt9 {
+    font-family: var(--fs-mono) !important;
+    font-size: clamp(16px, 1.35vw, 20px) !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase;
+    color: #000 !important;
+}
+/* The one line between title and text */
+.fs-facts .css-xhr5qh {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    position: relative;
+    margin: 14px 0 12px !important;
+    border: 0 !important;
+    height: 1px !important;
+    min-height: 1px !important;
+    overflow: visible !important;
+    background: repeating-linear-gradient(90deg, var(--fs-line) 0 1px, transparent 1px 4px) !important;
+}
+.fs-facts .css-1pdl5pd:nth-child(odd) .css-xhr5qh {
+    background: repeating-linear-gradient(270deg, var(--fs-line) 0 1px, transparent 1px 4px) !important;
+}
+.fs-facts .css-18ogj9d {
+    font-family: var(--fs-sans) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none;
+    color: var(--fs-grey) !important;
+}
+
+.fs-study-host {
+    display: contents !important;
+}
+
+@media (max-width: 767px) {
+    .fs-label {
+        top: 5px;
+        left: 5px;
+        font-size: 11px;
+    }
+    .section--reviews-overview-carousel .reviews-overview {
+        margin-bottom: 8px !important;
+    }
+    /* Phones: tablet straight under the headline, the four benefits grouped
+       below it. The image's outer edge fades to nothing, hence the negative
+       margins: they close the invisible part, not the plate. */
+    .fs-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 0;
+    }
+    .fs-tablet {
+        position: static;
+        order: -1;
+        width: min(66vw, 250px);
+        margin: -12px auto -8px;
+        transform: none;
+    }
+    .fs-facts .css-tevdxy {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        row-gap: 24px !important;
+        column-gap: 20px !important;
+    }
+    .fs-facts .css-1x2urt9 {
+        text-wrap: balance;
+    }
+    .fs-facts .css-1pdl5pd {
+        text-align: center;
+    }
+    .fs-facts .css-xhr5qh {
+        margin: 10px 0 8px !important;
+    }
+    .fs-facts .css-18ogj9d {
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+    }
+}
+
+/* Seed-style pass (2026-11-24), in LIGHT's own tokens as the other Seed-style
+   sections use them (results-timeline.css, founder-highlights.css --seed):
+   Suisse Intl in sentence case, ink #292923, soft hairlines, pill button.
+   Layout, tablet and leader lines unchanged. Delete this block to undo. */
+.fs-facts {
+    --fs-ink: #292923;
+    --fs-grey: rgba(41, 41, 35, 0.56);
+    --fs-line: rgba(41, 41, 35, 0.28);
+}
+.fs-facts .fs-label {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #f1f0eb;
+    color: var(--fs-ink);
+    font-family: var(--fs-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+.fs-facts .css-1v3m2dw {
+    font-family: var(--fs-sans) !important;
+    font-size: clamp(30px, 3.3vw, 48px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
+    text-transform: none;
+    color: var(--fs-ink) !important;
+    max-width: 20ch;
+}
+.fs-facts .fs-eyebrow {
+    margin-bottom: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--fs-grey);
+}
+.fs-facts .css-1x2urt9 {
+    font-family: var(--fs-sans) !important;
+    font-size: clamp(18px, 1.6vw, 24px) !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.02em !important;
+    text-transform: none;
+    color: var(--fs-ink) !important;
+}
+.fs-facts .css-xhr5qh,
+.fs-facts .css-1pdl5pd:nth-child(odd) .css-xhr5qh {
+    background: rgba(41, 41, 35, 0.14) !important;
+}
+.fs-facts .fs-leader::after { background: var(--fs-ink); }
+.fs-facts .css-18ogj9d {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+}
+.fs-facts .fs-study-button {
+    padding: 15px 28px;
+    border-radius: 999px;
+    background: var(--fs-ink);
+    color: #fcfcf7;
+    font-family: var(--fs-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+@media (max-width: 767px) {
+    .fs-facts .fs-label { font-size: 12px; padding: 5px 10px; top: 10px; left: 10px; }
+    .fs-facts .css-1v3m2dw { font-size: 28px !important; }
+    .fs-facts .css-1x2urt9 { font-size: 17px !important; }
+    .fs-facts .css-18ogj9d { font-size: 13px !important; }
+}
+
+/* Seed touches on the review strip (2026-12-03). Same layout: the rating sits
+   in a soft round chip (Seed's panel grey, as the rating on /light) and the
+   quotes switch from mono caps to Suisse in sentence case, like Seed's strip. */
+.section--reviews-overview-carousel .ro-chip {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px !important;
+    border-radius: 999px !important;
+    background: #f1f0eb;
+    color: #292923 !important;
+    text-transform: none !important;
+    transition: background 0.15s;
+}
+.section--reviews-overview-carousel .ro-chip:hover { background: #e8e7e1; }
+.section--reviews-overview-carousel .ro-chip .css-erspa2 { display: inline-flex; gap: 2px; color: #292923; }
+.section--reviews-overview-carousel .ro-chip svg { width: 13px; height: 13px; }
+.section--reviews-overview-carousel .ro-chip span.ro-score,
+.section--reviews-overview-carousel .ro-chip span.ro-count {
+    font-family: var(--fs-sans) !important;
+    letter-spacing: -0.01em !important;
+    font-size: 14px;
+    line-height: 1;
+}
+.section--reviews-overview-carousel .ro-chip span.ro-score { font-weight: 500; }
+.section--reviews-overview-carousel .ro-chip span.ro-count { color: rgba(41, 41, 35, 0.68); }
+
+.section--reviews-overview-carousel .reviews-marquee h2,
+.section--reviews-overview-carousel .reviews-marquee p {
+    font-family: var(--fs-sans) !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+}
+.section--reviews-overview-carousel .reviews-marquee h2 { color: #292923; }
+.section--reviews-overview-carousel .reviews-marquee p { color: rgba(41, 41, 35, 0.6); }
+
+/* Seed touches, second pass (2026-12-03). Layout, tablet and the four lines to
+   the plate unchanged. The corner pill gets the small ink dot the /science pill
+   has, the lines to the plate go from dotted (the systemlabs look) to Seed's
+   solid soft hairline, and the headline takes Seed's tighter tracking. */
+.fs-facts .fs-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.fs-facts .fs-label::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--fs-ink);
+}
+.fs-facts .css-1pdl5pd:nth-child(odd) .fs-leader,
+.fs-facts .css-1pdl5pd:nth-child(even) .fs-leader {
+    background: rgba(41, 41, 35, 0.18);
+}
+.fs-facts .css-1v3m2dw {
+    letter-spacing: -0.025em !important;
+}

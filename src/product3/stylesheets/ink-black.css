@@ -1,0 +1,22 @@
+/* One black for every button and badge on /light (2026-10-28).
+ *
+ * The systemlabs-style sections and the sticky bar use pure #000 for their
+ * buttons. The captured buy box still carried Timeline's softer #292923 on
+ * Add to cart and the "Clinically recommended" badge, so the two blacks sat
+ * side by side. These rules bring those up to the same black, with the same
+ * #333 hover the sticky bar uses. Element-qualified selectors so they outrank
+ * the captured page's class rules without !important. */
+
+.product-page-3 button.button--add-to-cart.ob-cta,
+.product-page-3 button.button--add-to-cart {
+    background: #000;
+}
+
+.product-page-3 button.button--add-to-cart.ob-cta:hover,
+.product-page-3 button.button--add-to-cart:hover {
+    background: #333;
+}
+
+.product-page-3 span.chakra-badge.css-1cym26v {
+    background: #000;
+}

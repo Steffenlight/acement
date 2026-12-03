@@ -1,0 +1,217 @@
+/* Full-bleed spinning bottle band on the home page (2026-11-04), in the look
+ * of systemlabs.com's product spin. The video's ground is pure black, so the
+ * section's black makes the frame invisible and the glow sits on the page.
+ * Desktop: study results and the offer flank the bottle.
+ * Phone and small tablet: stacked under it. */
+.hsp {
+    position: relative;
+    background: #000;
+    color: #fffffc;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(92vh, 52vw)) minmax(0, 1fr);
+    align-items: center;
+    min-height: min(100vh, 960px);
+    padding-inline: clamp(20px, 3vw, 48px);
+}
+
+/* Behind everything, filling the section. */
+.hsp-light {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hsp-side {
+    position: relative;
+}
+
+/* lighten drops the spin's black out, so the light shows around the bottle. */
+.hsp-video {
+    position: relative;
+    mix-blend-mode: lighten;
+    grid-column: 2;
+    grid-row: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+.hsp-side {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: clamp(14px, 1.15vw, 18px);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.hsp-side sup {
+    font-size: 0.6em;
+    vertical-align: super;
+    line-height: 0;
+}
+
+.hsp-side--left {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.hsp-side--right {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    text-align: right;
+}
+
+.hsp-label {
+    margin: 0 0 12px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+}
+
+.hsp-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hsp-stat strong {
+    font-size: clamp(18px, 1.6vw, 24px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.hsp-stat span {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+}
+
+.hsp-note {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.55);
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.hsp-name {
+    margin: 0;
+}
+
+.hsp-study {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 0 0 2px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    transition: opacity 0.2s ease;
+}
+
+.hsp-study:hover {
+    opacity: 0.65;
+}
+
+.hsp-study:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+}
+
+@media (max-width: 899px) {
+    .hsp {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+        gap: 24px;
+        padding: 8px 20px 40px;
+    }
+
+    .hsp-video {
+        order: 1;
+        align-self: center;
+        margin-inline: -20px;
+        width: calc(100% + 40px);
+        max-width: 640px;
+    }
+
+    /* The light stays behind the bottle and fades out before the text, so the
+       text always sits on black. */
+    .hsp-light {
+        height: min(100vw, 640px);
+        -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+        mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    }
+
+    .hsp-stat {
+        padding: 10px 0;
+    }
+
+
+    .hsp-note {
+        padding-top: 10px;
+    }
+
+    .hsp-side--left {
+        order: 2;
+    }
+
+    .hsp-side--right {
+        order: 3;
+        justify-self: auto;
+        text-align: left;
+    }
+}
+
+/* Seed touches (2026-12-03). Layout unchanged: rounded corners on the band
+   (same 32px as the hero), the study numbers in Suisse like Seed's stats, and
+   "See study" as a round pill instead of an underlined link. */
+.hsp {
+    border-radius: 32px;
+    isolation: isolate;
+}
+.hsp-stat strong {
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+.hsp-study {
+    margin-top: 16px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    line-height: 1;
+    transition: background 0.2s ease;
+}
+.hsp-study:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.24);
+}
+@media (max-width: 767px) {
+    .hsp { border-radius: 24px; }
+}

@@ -1,0 +1,139 @@
+/* Top section (buy box and photo grid) on the page's section system
+ * (2026-10-28): mono caps title, one sans for the description, square
+ * corners and no red. The study figures keep their original list. Loaded last, so it outranks the captured page's class rules. */
+
+.product-page-3 .section--product {
+    --hs-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* 5. Title in the page's mono caps -------------------------------------- */
+
+.product-page-3 h1.pi-title {
+    font-family: var(--hs-mono);
+    font-size: clamp(28px, 2.6vw, 40px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+/* 6. One sans for the description (was the captured serif) --------------- */
+
+.product-page-3 .section--product p.css-u3zvhu {
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+/* 7. Square corners on tiles, badges, plan boxes and buttons. Round things
+      that should stay round (avatars, radio dots) are left out. ---------- */
+
+.product-page-3 .section--product .chakra-aspect-ratio,
+.product-page-3 .section--product .css-h4pti5,
+.product-page-3 .section--product .css-16qihgx,
+.product-page-3 .section--product .css-1cfj7j,
+.product-page-3 .section--product .chakra-badge,
+.product-page-3 .section--product .css-ni68,
+.product-page-3 .section--product .css-lx70yz,
+.product-page-3 .section--product button.button--add-to-cart,
+.product-page-3 .section--product p.cp {
+    border-radius: 0;
+}
+
+/* 8. No red: the saving reads in ink ------------------------------------ */
+
+.product-page-3 .section--product .price--saved {
+    color: #151515;
+}
+
+/* Study results box in the buy column (2026-10-30), after vediclab.com:
+   the guarantee badge's grey (lightened to #f3f3ec on 2026-11-02), a short line on top, three figures split by
+   hairlines. Regular sans, matching the buy column. */
+/* A button: opens the study drawer. Reset the browser's button chrome. */
+.product-page-3 button.rb {
+    display: block;
+    width: 100%;
+    margin: 4px 0;
+    padding: 14px 8px 16px;
+    border: 0;
+    border-radius: 0;
+    background: #f3f3ec;
+    font: inherit;
+    color: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.product-page-3 button.rb:hover {
+    background: #ebebe3;
+}
+
+/* Guarantee badge set to gray-100 (2026-11-02), to match
+   the study box. */
+.product-page-3 .section--product .css-1ui2mij {
+    --badge-bg: #f3f3ec;
+}
+
+.product-page-3 button.rb:focus-visible {
+    outline: 1px solid #151515;
+    outline-offset: 2px;
+}
+
+.product-page-3 .rb-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: #292923;
+}
+
+.product-page-3 .rb-arrow {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
+}
+
+.product-page-3 button.rb:hover .rb-arrow {
+    transform: translateX(3px);
+}
+
+.product-page-3 .rb-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.product-page-3 .rb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+}
+
+.product-page-3 .rb-item + .rb-item {
+    border-left: 1px solid rgba(41, 41, 35, 0.25);
+}
+
+.product-page-3 .rb-value {
+    font-size: clamp(20px, 1.8vw, 24px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #151515;
+}
+
+.product-page-3 .rb-label {
+    font-size: 11px;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.55);
+}

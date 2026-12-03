@@ -146,24 +146,6 @@ function MitopurePage() {
     
     		</div>
     	</div>
-    	<div className={"section--quote css-12cc8yw"}>
-    		<div className={"css-nhvvhj"}>
-    			<div className={"css-maweio"}>
-    				<Img id="15" />
-    			</div>
-    			<blockquote className={"css-wzk03m"}>
-    				<p className={"chakra-text css-1v3m2dw"}>
-    					This is a supplement I use myself everyday to be as healthy as I can, for as long as I can.
-    				</p>
-    				<p className={"chakra-text css-ib9xd7"}>
-    					Dr. Mark Hyman, MD
-    				</p>
-    				<p className={"chakra-text css-8x2kf2"}>
-    					Functional Medicine Physician, 15x New York Times Bestselling Author
-    				</p>
-    			</blockquote>
-    		</div>
-    	</div>
     	<div className={"css-ms93xs"}>
     		<div className={"section--comparisonTable css-1c7d2b"}>
     			<div className={"css-1mh84es"}>

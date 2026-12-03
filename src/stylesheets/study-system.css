@@ -1,0 +1,228 @@
+/* Study drawer in seed.com's style (2026-11-23), to match the Seed-style hero.
+   Replaces the mono-caps / bracket-frame systemlabs look. One sans throughout
+   (Suisse Intl), ink #292923, warm grey panels #f1f0eb, big radii, pill
+   badges, a soft chart with rounded bars.
+   Layers over product3/stylesheets/research-drawer.css, which keeps the shell
+   and the phone layout; the extra .rd in each selector is what makes these win. */
+
+.product-page-3 .rd {
+    --st-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    --st-ink: #292923;
+    --st-soft: rgba(41, 41, 35, 0.64);
+    --st-faint: rgba(41, 41, 35, 0.4);
+    --st-line: rgba(41, 41, 35, 0.12);
+    --st-panel: #f1f0eb;
+}
+
+/* Panel: paper white, rounded on the edge that faces the page. */
+.product-page-3 .rd .rd-panel {
+    background: #fcfcf7;
+    border-radius: 28px 0 0 28px;
+    box-shadow: -24px 0 60px rgba(20, 20, 16, 0.08);
+    font-family: var(--st-sans);
+    color: var(--st-ink);
+    -webkit-font-smoothing: antialiased;
+}
+.product-page-3 .rd .rd-close { color: var(--st-ink); }
+.product-page-3 .rd .rd-close svg {
+    background: var(--st-panel);
+    border-radius: 50%;
+}
+
+/* Small labels: sentence case sans, soft grey. */
+.product-page-3 .rd .rd-toc__label,
+.product-page-3 .rd .rd-eyebrow,
+.product-page-3 .rd .rd-published__label,
+.product-page-3 .rd .rd-stat dt,
+.product-page-3 .rd .rd-chart__legend {
+    font-family: var(--st-sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--st-soft);
+}
+
+/* Table of contents: plain sans links, the current one in ink with a dot. */
+.product-page-3 .rd .rd-toc__link {
+    position: relative;
+    font-family: var(--st-sans);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--st-faint);
+}
+.product-page-3 .rd .rd-toc__link:hover { color: var(--st-ink); }
+.product-page-3 .rd .rd-toc__link[aria-current="true"] { color: var(--st-ink); }
+.product-page-3 .rd .rd-toc__link[aria-current="true"]::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: 2px;
+}
+
+/* Introduction */
+.product-page-3 .rd .rd-eyebrow b { color: var(--st-ink); font-weight: 500; }
+.product-page-3 .rd .rd-title {
+    font-family: var(--st-sans);
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-transform: none;
+    text-wrap: balance;
+    color: var(--st-ink);
+}
+.product-page-3 .rd .rd-standfirst {
+    font-family: var(--st-sans);
+    font-size: 19px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    color: var(--st-soft);
+}
+
+/* Design badges as soft pills. */
+.product-page-3 .rd .rd-design__item {
+    padding: 8px 14px 8px 10px;
+    gap: 8px;
+    border-radius: 999px;
+    background: var(--st-panel);
+    font-family: var(--st-sans);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--st-ink);
+}
+.product-page-3 .rd .rd-design__item svg { width: 18px; height: 18px; }
+
+/* "Published in" card, stat tiles and chart: grey panels, big radii,
+   no bracket frames. */
+.product-page-3 .rd .rd-published,
+.product-page-3 .rd .rd-stat,
+.product-page-3 .rd .rd-chart {
+    position: relative;
+    background: var(--st-panel);
+    border: 0;
+    border-radius: 24px;
+}
+.product-page-3 .rd .rd-published::before,
+.product-page-3 .rd .rd-published::after,
+.product-page-3 .rd .rd-stat::before,
+.product-page-3 .rd .rd-stat::after,
+.product-page-3 .rd .rd-chart::before,
+.product-page-3 .rd .rd-chart::after {
+    content: none;
+}
+.product-page-3 .rd .rd-published { padding: 20px 22px; }
+.product-page-3 .rd .rd-published__label { color: var(--st-ink); }
+.product-page-3 .rd .rd-published__journal {
+    font-family: var(--st-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.product-page-3 .rd .rd-published__blurb {
+    font-family: var(--st-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--st-soft);
+}
+
+/* Sections */
+.product-page-3 .rd .rd-heading {
+    border-bottom: 0;
+    font-family: var(--st-sans);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--st-ink);
+}
+.product-page-3 .rd .rd-prose {
+    font-family: var(--st-sans);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    color: var(--st-soft);
+}
+
+/* Stat tiles */
+.product-page-3 .rd .rd-stat { padding: 20px 22px 22px; }
+.product-page-3 .rd .rd-stat dd {
+    font-family: var(--st-sans);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    color: var(--st-ink);
+}
+
+/* Chart: soft grid, rounded bars, LIGHT in ink, placebo in a light grey. */
+.product-page-3 .rd .rd-chart__grid { stroke: var(--st-line); stroke-dasharray: 2 4; }
+.product-page-3 .rd .rd-chart__base { stroke: var(--st-line); }
+.product-page-3 .rd .rd-chart__brace { stroke: var(--st-ink); }
+.product-page-3 .rd .rd-chart__bar {
+    fill: #dcdbd4;
+    stroke: none;
+    rx: 10px;
+}
+.product-page-3 .rd .rd-chart__bar[data-accent="true"] {
+    fill: var(--st-ink);
+    stroke: none;
+}
+.product-page-3 .rd .rd-chart__headline {
+    font-family: var(--st-sans);
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    fill: var(--st-ink);
+}
+.product-page-3 .rd .rd-chart__tick,
+.product-page-3 .rd .rd-chart__axis {
+    font-family: var(--st-sans);
+    letter-spacing: 0;
+    text-transform: none;
+    fill: var(--st-faint);
+}
+.product-page-3 .rd .rd-chart__legend { color: var(--st-ink); }
+.product-page-3 .rd .rd-chart__key i {
+    border: 0;
+    border-radius: 50%;
+    background: #dcdbd4;
+}
+.product-page-3 .rd .rd-chart__key[data-accent="true"] i {
+    border: 0;
+    background: var(--st-ink);
+}
+
+.product-page-3 .rd .rd-foot {
+    border-top-color: var(--st-line);
+    font-family: var(--st-sans);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--st-faint);
+}
+
+@media screen and (max-width: 760px) {
+    /* Bottom sheet on phones: round the top corners instead. */
+    .product-page-3 .rd .rd-panel {
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 -12px 40px rgba(20, 20, 16, 0.08);
+    }
+    .product-page-3 .rd .rd-toc__link { font-size: 14px; }
+    .product-page-3 .rd .rd-title { font-size: 30px; }
+    .product-page-3 .rd .rd-heading { font-size: 22px; }
+    .product-page-3 .rd .rd-standfirst,
+    .product-page-3 .rd .rd-prose { font-size: 16px; }
+    .product-page-3 .rd .rd-stat dd { font-size: 28px; }
+}

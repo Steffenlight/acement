@@ -133,10 +133,36 @@
     .sc { padding-bottom: 64px; }
     .sc p, .sc li { font-size: 16px; }
     .sc-stats { grid-template-columns: 1fr; }
-    .sc-stat { display: flex; align-items: baseline; gap: 16px; padding: 20px 22px; border-radius: 24px; }
-    .sc-stat b { margin: 0; font-size: 36px; flex: 0 0 auto; }
+    /* One shared number column, so the text starts at the same spot on all
+     * three cards and sits centred against its number (2026-12-03). */
+    .sc-stat { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: 14px; padding: 20px 22px; border-radius: 24px; }
+    .sc-stat b { margin: 0; font-size: 36px; white-space: nowrap; }
     .sc-steps { grid-template-columns: 1fr; }
     .sc-results div { grid-template-columns: 1fr; gap: 6px; padding: 18px 22px; }
     .sc-sheet div { grid-template-columns: 1fr; gap: 4px; }
     .sc-card, .sc-steps li { border-radius: 24px; }
+}
+
+/* /policy (2026-12-03) reuses this page's look. */
+.sc-policy-date { font-size: 13px !important; color: var(--sc-faint) !important; margin: -10px 0 18px !important; }
+.sc-policy-part { padding: 22px 0 6px; border-top: 1px solid var(--sc-line); }
+.sc-section > p + .sc-policy-part { margin-top: 10px; }
+
+/* Images (2026-12-03): tablet above the stats, Nina's profile shot in "how it is made",
+ * the study cells (same image as /light and home) in "How it works". */
+.sc-hero-media { max-width: 1128px; margin: -24px auto 8px; }
+.sc-hero-media img { display: block; width: min(440px, 78vw); height: auto; margin: 0 auto; }
+.sc-figure { margin: 22px 0 18px; }
+.sc-figure img { display: block; width: 100%; height: auto; border-radius: 28px; object-fit: cover; }
+.sc-figure--peptide img { aspect-ratio: 21 / 9; object-position: 30% 45%; }
+.sc-founder { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; margin: 22px 0 14px; padding: 12px; background: var(--sc-panel); border-radius: 28px; }
+.sc-founder img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; }
+.sc-founder figcaption b { display: block; font: 500 18px/1.3 var(--sc-sans); color: var(--sc-ink); margin-bottom: 4px; }
+.sc-founder figcaption span { font-size: 15px; line-height: 1.45; color: var(--sc-soft); }
+@media (max-width: 640px) {
+    .sc-hero-media { margin-top: -32px; }
+    .sc-figure img { border-radius: 24px; }
+    .sc-figure--peptide img { aspect-ratio: 16 / 10; }
+    .sc-founder { grid-template-columns: 112px 1fr; gap: 16px; border-radius: 24px; }
+    .sc-founder img { border-radius: 16px; }
 }

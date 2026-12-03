@@ -1,0 +1,316 @@
+/* Home Day 7 / 30 / 90 band, in the systemlabs.com "how it works" style. */
+
+.hnd {
+    --hnd-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --hnd-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    background: #0d1620;
+    margin-top: clamp(64px, 8vw, 120px);
+    padding-block: clamp(48px, 6vw, 96px);
+    -webkit-font-smoothing: antialiased;
+}
+
+.hnd-bg {
+    position: absolute;
+    inset: 0;
+}
+.hnd-bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 68%;
+}
+
+/* /light: the bare-stomach photo, cropped from the bottom as the old slider had it. */
+.hnd--stomach {
+    margin-top: 0;
+}
+.hnd--stomach .hnd-bg picture {
+    display: block;
+    height: 100%;
+}
+.hnd--stomach .hnd-bg img {
+    object-position: center bottom;
+}
+/* A soft shade so the text pops off the skin. */
+.hnd--stomach .hnd-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.25) 70%);
+}
+
+/* No glass on /light: the photo is dark enough to carry the text. */
+.hnd--stomach .hnd-panel {
+    background: none;
+    border: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.hnd--stomach .hnd-title,
+.hnd--stomach .hnd-body {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* The frosted column */
+.hnd-panel {
+    position: relative;
+    z-index: 1;
+    width: min(640px, 44vw);
+    padding: clamp(56px, 5vw, 80px) 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    /* Glass values read off systemlabs.com's panel. */
+    background: rgba(80, 80, 80, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Children are scoped under .hnd so a host page's h2/h3/p rules (the
+   product page's set the title to 16px with no margins) can't win. */
+
+/* Corner label, as systemlabs.com sets "Patient experiences"; same as .hst-label. */
+.hnd .hnd-heading {
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    left: 20px;
+    margin: 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(60px);
+    backdrop-filter: blur(60px);
+    font-family: var(--hnd-mono);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.hnd-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 460px;
+    opacity: 0.35;
+    transition: opacity 0.8s ease;
+}
+.hnd-step.is-in {
+    opacity: 1;
+}
+
+.hnd .hnd-badge {
+    display: inline-block;
+    padding: 5px 8px;
+    background: #fff;
+    color: #555;
+    font-family: var(--hnd-mono);
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* Each day square flares as its step scrolls in, then settles to a soft glow, so
+   the days already passed stay lit. Same whites and blue as the LIGHT wordmark. */
+.hnd-step.is-in .hnd-badge {
+    box-shadow:
+        0 0 6px rgba(255, 255, 255, 0.95),
+        0 0 22px rgba(255, 255, 255, 0.6),
+        0 0 48px rgba(190, 220, 255, 0.45);
+    animation: hnd-badge-flare 1.4s ease-out;
+}
+
+@keyframes hnd-badge-flare {
+    0% {
+        box-shadow:
+            0 0 0 rgba(255, 255, 255, 0),
+            0 0 0 rgba(255, 255, 255, 0),
+            0 0 0 rgba(190, 220, 255, 0);
+    }
+    30% {
+        box-shadow:
+            0 0 14px rgba(255, 255, 255, 1),
+            0 0 44px rgba(255, 255, 255, 0.95),
+            0 0 100px rgba(190, 220, 255, 0.85);
+    }
+    100% {
+        box-shadow:
+            0 0 6px rgba(255, 255, 255, 0.95),
+            0 0 22px rgba(255, 255, 255, 0.6),
+            0 0 48px rgba(190, 220, 255, 0.45);
+    }
+}
+
+.hnd .hnd-title {
+    margin: 22px 0 10px;
+    font-family: var(--hnd-mono);
+    font-size: clamp(18px, 1.7vw, 24px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.hnd .hnd-body {
+    margin: 0;
+    font-family: var(--hnd-sans);
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.hnd-line {
+    display: block;
+    width: 1px;
+    height: 48px;
+    margin: 20px 0;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hnd-step {
+        opacity: 1;
+        transition: none;
+    }
+    .hnd-step.is-in .hnd-badge {
+        animation: none;
+    }
+}
+
+/* Phone sizes read off systemlabs.com's band at 375px: 15px side gutters, 60/30 panel
+   padding, a 20px label, 15px under it, an 18/18 title, 5px under that, 14/17.5 body. */
+@media (max-width: 767px) {
+    .hnd {
+        /* 10px extra on top clears the corner label. */
+        padding-block: 50px 40px;
+    }
+    .hnd-panel {
+        width: calc(100% - 30px);
+        padding: 60px 30px;
+    }
+    .hnd .hnd-heading {
+        top: 5px;
+        left: 5px;
+        font-size: 11px;
+    }
+    .hnd .hnd-badge {
+        padding: 0 10px;
+        font-size: 14px;
+        line-height: 20px;
+    }
+    .hnd .hnd-title {
+        margin: 15px 0 5px;
+        font-size: 18px;
+        line-height: 1;
+    }
+    .hnd .hnd-body {
+        font-size: 14px;
+        line-height: 1.25;
+    }
+    .hnd-line {
+        height: 40px;
+        margin: 15px 0 20px;
+    }
+}
+
+/* Seed look (home, 2026-11-24). Same photo, column and steps; type, colours
+   and corners from the Seed sections on /light (results-seed.css,
+   results-timeline.css): a framed rounded band, a frosted white panel,
+   a centred Suisse headline, dark pills for the days. Kept tight: the first
+   pass ran ~880px tall on a laptop, so the rhythm is compressed (Steffen). */
+.hnd--seed {
+    --hnd-ink: #292923;
+    margin: 32px;
+    border-radius: 32px;
+    padding-block: 40px;
+}
+.hnd--seed .hnd-panel {
+    width: min(560px, 46vw);
+    padding: 36px 40px 40px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 0;
+    backdrop-filter: blur(24px) saturate(1.2);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2);
+}
+.hnd--seed .hnd-heading {
+    position: static;
+    margin: 0 0 24px;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    font-family: var(--hnd-sans);
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--hnd-ink);
+}
+.hnd--seed .hnd-badge {
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--hnd-ink);
+    color: #fff;
+    font-family: var(--hnd-sans);
+    font-size: 13px;
+    line-height: 24px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.hnd--seed .hnd-step.is-in .hnd-badge {
+    box-shadow: none;
+    animation: none;
+}
+.hnd--seed .hnd-step { opacity: 0.3; }
+.hnd--seed .hnd-step.is-in { opacity: 1; }
+.hnd--seed .hnd-title {
+    margin: 10px 0 4px;
+    font-family: var(--hnd-sans);
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--hnd-ink);
+}
+.hnd--seed .hnd-body {
+    font-size: 15px;
+    line-height: 1.4;
+    color: rgba(41, 41, 35, 0.75);
+}
+.hnd--seed .hnd-line {
+    height: 20px;
+    margin: 12px 0;
+    background: rgba(41, 41, 35, 0.2);
+}
+@media (max-width: 767px) {
+    .hnd--seed {
+        margin: 16px;
+        border-radius: 24px;
+        padding-block: 16px;
+    }
+    .hnd--seed .hnd-panel {
+        width: calc(100% - 32px);
+        padding: 28px 20px 32px;
+        border-radius: 20px;
+    }
+    .hnd--seed .hnd-heading {
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+    .hnd--seed .hnd-title { margin: 8px 0 4px; font-size: 18px; }
+    .hnd--seed .hnd-body { font-size: 14px; line-height: 1.4; }
+    .hnd--seed .hnd-line { height: 16px; margin: 10px 0; }
+}

@@ -27,12 +27,15 @@ export default defineConfig(({ mode }) => {
       minify: 'esbuild',
       cssMinify: true,
       sourcemap: false,
+      // Read by scripts/prerender.mjs to find /light's CSS; deleted after.
+      manifest: true,
       target: 'esnext',
       rollupOptions: {
-        treeshake: false,
+        // Speed pass 2026-12-03: tree-shaking on and one chunk per page
+        // (React.lazy routes in App.tsx), so /light no longer downloads the
+        // home page, science page, tracker and test pages too.
         output: {
           manualChunks: undefined,
-          inlineDynamicImports: true,
         },
       },
       reportCompressedSize: false,

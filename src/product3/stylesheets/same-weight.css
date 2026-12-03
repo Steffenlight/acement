@@ -1,0 +1,148 @@
+/* "Same weight. A different body." in the Seed look (2026-11-27).
+ * Layout from tonum.com/products/motus, measured at 1459px: 80px section
+ * padding, copy column ~581px, visual column ~639px, eyebrow > 44px headline
+ * > 18/27 body > label + 40px figure > slider > bar card > closing line >
+ * 12px notes. Type, colours and corners are the site's Seed tokens
+ * (science-seed.css, results-seed.css). */
+.sw {
+    --sw-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    --sw-ink: #292923;
+    --sw-soft: rgba(41, 41, 35, 0.68);
+    --sw-faint: rgba(41, 41, 35, 0.45);
+    --sw-track: rgba(41, 41, 35, 0.08);
+    --sw-panel: #f1f0eb;
+    --sw-paper: #fcfcf7;
+    --sw-fat: #ecd28c;
+    --sw-muscle: #8c2f2b;
+    font-family: var(--sw-sans);
+    color: var(--sw-ink);
+    -webkit-font-smoothing: antialiased;
+    padding: 80px clamp(16px, 4vw, 56px);
+}
+.sw sup { font-size: 0.6em; line-height: 0; vertical-align: super; }
+.sw p { margin: 0; }
+
+.sw-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 581fr) minmax(0, 639fr);
+    grid-template-areas:
+        "copy visual"
+        "close visual"
+        "notes visual";
+    column-gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+}
+.sw-copy { grid-area: copy; }
+.sw-visual { grid-area: visual; align-self: center; }
+.sw-close { grid-area: close; }
+.sw-notes { grid-area: notes; }
+
+.sw-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 32px; padding: 0 14px; margin-bottom: 22px !important;
+    border-radius: 999px; background: var(--sw-panel);
+    font-size: 13px; line-height: 1;
+}
+.sw-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sw-ink); }
+
+.sw-title {
+    margin: 0 0 18px;
+    font: 400 48px/1.06 var(--sw-sans);
+    letter-spacing: -0.03em;
+    color: var(--sw-ink);
+    text-wrap: balance;
+}
+.sw .sw-lead { font-size: 18px; line-height: 1.5; color: var(--sw-soft); max-width: 520px; }
+
+.sw-control { margin-top: 32px; }
+.sw-label { display: block; font-size: 14px; line-height: 1.4; color: var(--sw-soft); }
+.sw .sw-figure { margin: 2px 0 10px; font: 400 56px/1 var(--sw-sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.sw-figure span { font-size: 24px; letter-spacing: -0.01em; color: var(--sw-soft); }
+
+/* Slider: thin ink track, filled part ink, round paper thumb with a ring. */
+.sw-range {
+    -webkit-appearance: none; appearance: none;
+    display: block; width: 100%; height: 32px; margin: 0;
+    background: transparent; cursor: pointer;
+}
+.sw-range:focus { outline: none; }
+.sw-range::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 2px;
+    background: linear-gradient(to right, var(--sw-ink) var(--sw-pct), rgba(41, 41, 35, 0.15) var(--sw-pct));
+}
+.sw-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(41, 41, 35, 0.15); }
+.sw-range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--sw-ink); }
+.sw-range::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 28px; height: 28px; margin-top: -12px; border-radius: 50%;
+    background: var(--sw-paper); border: 1px solid rgba(41, 41, 35, 0.2);
+    box-shadow: 0 2px 8px rgba(41, 41, 35, 0.18);
+}
+.sw-range::-moz-range-thumb {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--sw-paper); border: 1px solid rgba(41, 41, 35, 0.2);
+    box-shadow: 0 2px 8px rgba(41, 41, 35, 0.18);
+}
+.sw-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(41, 41, 35, 0.15); }
+
+.sw-card {
+    margin-top: 24px; padding: 24px 24px 20px;
+    border-radius: 28px; background: var(--sw-panel);
+    display: flex; flex-direction: column; gap: 20px;
+}
+.sw .sw-row-label { font-size: 16px; line-height: 1.35; margin-bottom: 10px; color: var(--sw-ink); }
+.sw-row-label b { font-weight: 500; margin-right: 6px; }
+.sw-row--glp .sw-row-label { color: var(--sw-soft); }
+.sw-row--glp .sw-row-label b { color: var(--sw-ink); }
+.sw-bar { height: 20px; border-radius: 999px; background: var(--sw-track); overflow: hidden; }
+.sw-fill { display: flex; height: 100%; border-radius: 999px; overflow: hidden; transition: width .25s ease; }
+.sw-seg { display: block; height: 100%; }
+.sw-seg--fat { background: var(--sw-fat); }
+.sw-seg--muscle { background: var(--sw-muscle); }
+.sw-key { display: flex; gap: 18px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--sw-soft); }
+.sw-key li { display: inline-flex; align-items: center; gap: 7px; }
+.sw-key i { width: 10px; height: 10px; border-radius: 50%; }
+
+.sw-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sw-tile {
+    margin: 0; padding: 16px 16px 24px;
+    border-radius: 28px; background: var(--sw-panel);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.sw-tag {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; height: 28px; padding: 0 12px;
+    border-radius: 999px; background: var(--sw-paper);
+    font-size: 13px; line-height: 1;
+}
+.sw-art { width: 100%; aspect-ratio: 3 / 2; margin: 20px 0 16px; }
+.sw-art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sw-tile figcaption { font-size: 15px; line-height: 1.4; color: var(--sw-soft); }
+.sw-tile figcaption b { display: block; font-weight: 400; font-size: 22px; letter-spacing: -0.01em; color: var(--sw-ink); margin-bottom: 4px; }
+
+.sw .sw-close { margin-top: 32px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; max-width: 600px; text-wrap: balance; }
+.sw-notes { margin-top: 16px; }
+.sw .sw-notes p { font-size: 12px; line-height: 1.5; color: var(--sw-faint); }
+
+@media (max-width: 900px) {
+    .sw { padding: 64px 16px; }
+    .sw-inner {
+        grid-template-columns: 1fr;
+        grid-template-areas: "copy" "visual" "close" "notes";
+    }
+    .sw-visual { margin-top: 12px; }
+}
+@media (max-width: 640px) {
+    .sw-title { font-size: 34px; line-height: 1.08; }
+    .sw .sw-lead { font-size: 16px; }
+    .sw .sw-figure { font-size: 48px; }
+    .sw-card { padding: 20px 18px 18px; border-radius: 24px; }
+    .sw .sw-row-label { font-size: 15px; }
+    .sw-tile { padding: 12px 12px 18px; border-radius: 24px; }
+    .sw-art { margin: 12px 0 10px; }
+    .sw-tile figcaption { font-size: 13px; }
+    .sw-tile figcaption b { font-size: 18px; }
+    .sw .sw-close { font-size: 20px; margin-top: 28px; }
+}

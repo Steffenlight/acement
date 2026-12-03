@@ -1,0 +1,56 @@
+/* The qualifier line under each study figure in the buy column.
+ *
+ * The captured list is one line per item, so the items only ever needed
+ * spacing between them (--timeline-space-4xs, about 4px). A two-line item
+ * needs more air than that or the qualifier of one point runs into the claim
+ * of the next, so the gap is reset here rather than in the captured sheet.
+ *
+ * The qualifier is set uppercase, letterspaced and muted, so what a figure is
+ * measuring reads as a caption rather than as part of the claim. */
+
+.product-page-3 .css-90o0nh > ul.chakra-list > :not(style) ~ :not(style) {
+    margin-top: var(--timeline-space-2xs);
+}
+
+/* Product title. One line in the h1's own colour. At 375px the 32px floor
+ * of the 3xl token fits the column exactly, so the phone needs nothing
+ * beyond nowrap. The squeeze is the two-column band from where the buy
+ * column appears (960px) up to about 1250px: the column is only
+ * 280 to 370px wide there and the token's viewport scale outruns it, so the
+ * size is capped to grow with the column instead. "GLP-1 oral peptide"
+ * measures 8.25px per font px, and the column grows ~0.31px per viewport
+ * px, which is where the 3.71vw comes from. Above ~1250px the token is the
+ * smaller of the two and wins again. */
+.product-page-3 .pi-title {
+    white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+    .product-page-3 .pi-title {
+        font-size: min(var(--timeline-fontSizes-3xl), calc(3.71vw - 2.5px));
+    }
+}
+
+.product-page-3 .bl-qualifier {
+    display: block;
+    font-size: var(--timeline-fontSizes-3xs);
+    font-weight: var(--timeline-fontWeights-book);
+    line-height: 135%;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-variant-numeric: slashed-zero;
+    color: var(--timeline-colors-blackAlpha-500);
+    margin-top: 3px;
+    text-wrap: pretty;
+}
+
+/* Benefit bullets above the study box: room before the box. */
+.product-page-3 .css-90o0nh > ul.bl-benefits {
+    margin-bottom: var(--timeline-space-xs);
+}
+
+/* Tighter gap between the benefit bullets (2026-11-02), back to the captured
+   Timeline spacing; the 2xs gap above is for the two-line study items. */
+.product-page-3 .css-90o0nh > ul.bl-benefits > :not(style) ~ :not(style) {
+    margin-top: var(--timeline-space-4xs);
+}

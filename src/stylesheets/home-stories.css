@@ -1,0 +1,116 @@
+/* Customer stories band, values from systemlabs.com's "Patient experiences":
+   boxes are rgba(0,0,0,.5) with a 60px blur and 10px padding, mono caps at 15px
+   (12px on a phone), insets of 20px on desktop. 21:9 on desktop, 4:5 on a phone. */
+
+.hst {
+    --hst-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --hst-inset: 20px;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    overflow: hidden;
+    background: #000;
+    -webkit-font-smoothing: antialiased;
+}
+
+.hst-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* The band is wider than 16:9: trim the foot, not the speaker's head. */
+    object-position: 50% 0;
+}
+
+.hst-box {
+    margin: 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(60px);
+    backdrop-filter: blur(60px);
+    font-family: var(--hst-mono);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.hst-label {
+    position: absolute;
+    top: var(--hst-inset);
+    left: var(--hst-inset);
+}
+
+.hst-caption {
+    position: absolute;
+    left: 50%;
+    bottom: var(--hst-inset);
+    width: max-content;
+    max-width: min(460px, 34vw);
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+    transform: translateX(-50%);
+}
+
+.hst-sound {
+    position: absolute;
+    top: var(--hst-inset);
+    right: var(--hst-inset);
+    display: flex;
+    padding: 10px;
+    appearance: none;
+    border: 0;
+    background: rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(60px);
+    backdrop-filter: blur(60px);
+    color: #fff;
+    cursor: pointer;
+}
+
+.hst-slots {
+    position: absolute;
+    right: var(--hst-inset);
+    bottom: var(--hst-inset);
+    display: flex;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hst-slot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.hst-square {
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 1100px) {
+    .hst-slot { display: none; }
+    .hst-caption { left: auto; right: var(--hst-inset); max-width: 50vw; transform: none; }
+}
+
+@media (max-width: 767px) {
+    .hst {
+        --hst-inset: 5px;
+        aspect-ratio: 4 / 5;
+    }
+    .hst-box { font-size: 12px; }
+    .hst-label { font-size: 11px; }
+    .hst-caption {
+        left: var(--hst-inset);
+        right: var(--hst-inset);
+        width: auto;
+        max-width: none;
+    }
+}

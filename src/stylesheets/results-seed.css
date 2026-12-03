@@ -1,0 +1,89 @@
+/* Seed-style copy of the before/after results (2026-11-23), placed under the
+ * original VerifiedResults so the two can be compared. Centred 48px headline
+ * with the study link, one rounded card per person with frosted week pills,
+ * readout inside the card, swipe row with a peek, pager on phones. */
+.rs {
+    --rs-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    --rs-ink: #292923;
+    font-family: var(--rs-sans);
+    color: var(--rs-ink);
+    padding: 72px 0 56px;
+}
+.rs-head { text-align: center; padding: 0 16px; margin-bottom: 40px; }
+.rs-title { margin: 0 0 12px; font-size: 48px; line-height: 1.1; font-weight: 400; letter-spacing: -0.02em; }
+.rs-sub { margin: 0 0 20px; font-size: 18px; line-height: 1.4; color: rgba(41, 41, 35, 0.75); }
+.rs-link {
+    background: none; border: 0; padding: 0; cursor: pointer;
+    font: 500 16px/1.4 var(--rs-sans); color: var(--rs-ink);
+    text-decoration: underline; text-underline-offset: 4px;
+}
+.rs-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 clamp(16px, 4vw, 56px);
+    padding: 0 clamp(16px, 4vw, 56px) 4px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+.rs-track::-webkit-scrollbar { display: none; }
+.rs-card {
+    flex: 0 0 clamp(300px, 30vw, 440px);
+    scroll-snap-align: start;
+    border-radius: 32px;
+    background: #f1f0eb;
+    overflow: hidden;
+}
+.rs-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; aspect-ratio: 1.2 / 1; }
+.rs-photo { position: relative; margin: 0; overflow: hidden; }
+.rs-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rs-pill {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(30, 30, 28, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.2;
+}
+.rs-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px 22px 22px; }
+.rs-who { margin: 0; font-size: 15px; line-height: 1.35; }
+.rs-who span { display: block; color: rgba(41, 41, 35, 0.6); font-size: 13px; }
+.rs-fat { margin: 6px 0 0; font-size: 13px; color: rgba(41, 41, 35, 0.75); }
+.rs-num { margin: 0; font-size: 34px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.rs-num small { font-size: 14px; margin-left: 4px; color: rgba(41, 41, 35, 0.6); }
+.rs-nav { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
+.rs .rs-arrow {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(41, 41, 35, 0.2);
+    background: #fff; color: var(--rs-ink); cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.rs-dots { display: none; gap: 6px; }
+.rs .rs-dot { width: 6px; height: 6px; border-radius: 3px; border: 0; padding: 0; background: rgba(41, 41, 35, 0.25); transition: width 0.2s; }
+.rs .rs-dot[aria-current="true"] { width: 18px; background: var(--rs-ink); }
+.rs-foot {
+    max-width: 760px;
+    margin: 32px auto 0;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #f1f0eb;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(41, 41, 35, 0.7);
+}
+.rs-foot p { margin: 0; }
+.rs-foot p + p { margin-top: 8px; }
+@media (max-width: 767px) {
+    .rs { padding: 48px 0 40px; }
+    .rs-title { font-size: 32px; }
+    .rs-sub { font-size: 16px; }
+    .rs-card { flex-basis: 86%; }
+    .rs .rs-arrow { display: none; }
+    .rs-dots { display: flex; }
+    .rs-foot { margin: 24px 16px 0; }
+}

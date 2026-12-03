@@ -1,0 +1,47 @@
+/* Social-proof pill above the product title.
+ *
+ * Read off get.timeline.com/lp/muscle-meta: a 32px pill with a 1px 12%-black
+ * hairline and a full radius, 4px inside except 16px on the right, three
+ * 24px avatars each with a 2px paper ring, stacked 16px apart so each
+ * overlaps the last by a third, then the line at 12px medium. */
+
+.product-page-3 .cp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    margin: 0;
+    padding: 4px 16px 4px 4px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 50px;
+    font-family: var(--timeline-fonts-sans);
+    font-size: 12px;
+    font-weight: var(--timeline-fontWeights-medium, 500);
+    line-height: 18px;
+    letter-spacing: 0.005em;
+    color: var(--timeline-colors-gray-600);
+    white-space: nowrap;
+}
+
+.product-page-3 .cp-avatars {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 56px;
+    height: 24px;
+}
+
+.product-page-3 .cp-avatars img {
+    position: absolute;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--timeline-colors-gray-50);
+}
+
+/* Later ones sit on top, as Timeline stacks them. */
+.product-page-3 .cp-avatars img:nth-child(1) { left: 0; }
+.product-page-3 .cp-avatars img:nth-child(2) { left: 16px; }
+.product-page-3 .cp-avatars img:nth-child(3) { left: 32px; }

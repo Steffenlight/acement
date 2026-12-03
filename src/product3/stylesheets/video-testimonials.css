@@ -1,0 +1,207 @@
+/* Mockup of systemlabs.com's "Patient experiences" video band. See the note
+ * at the top of VideoTestimonials.tsx before shipping anything from here.
+ *
+ * Values read off their page: boxes are rgba(0,0,0,.5) with a 60px blur and
+ * 10px padding, mono caps at 15px (12px captions / 11px label on a phone),
+ * insets of 20px on desktop and 5px on a phone. Person buttons are 40px tall
+ * on desktop with a 0.8 black active state.
+ */
+
+.product-page-3 .vt {
+    position: relative;
+    background: #000;
+    color: #fff;
+    --vt-mono: var(--timeline-fonts-mono);
+    --vt-inset: 5px;
+}
+
+@media (min-width: 768px) {
+    .product-page-3 .vt { --vt-inset: 20px; }
+}
+
+.product-page-3 .vt-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .product-page-3 .vt-stage { aspect-ratio: 21 / 9; }
+}
+
+.product-page-3 .vt-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-page-3 .vt-box {
+    background: rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(60px);
+    backdrop-filter: blur(60px);
+    color: #fff;
+    font-family: var(--vt-mono);
+    text-transform: uppercase;
+    padding: 10px;
+}
+
+.product-page-3 .vt-label {
+    position: absolute;
+    z-index: 2;
+    top: var(--vt-inset);
+    left: var(--vt-inset);
+    font-size: 11px;
+    line-height: 1.05;
+}
+
+.product-page-3 .vt-controls {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.product-page-3 .vt-icon {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.product-page-3 .vt-icon.is-off {
+    opacity: 0.5;
+}
+
+.product-page-3 .vt-icon:focus-visible,
+.product-page-3 .vt-person:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.product-page-3 .vt-caption-row {
+    position: absolute;
+    z-index: 2;
+    left: var(--vt-inset);
+    right: var(--vt-inset);
+    bottom: var(--vt-inset);
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.product-page-3 .vt-caption {
+    max-width: 460px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: pre-line;
+}
+
+/* People: a full-width row under the video on a phone, a cluster in the
+   bottom-right corner on desktop. */
+.product-page-3 .vt-people {
+    display: flex;
+    gap: 1px;
+}
+
+.product-page-3 .vt-person {
+    appearance: none;
+    border: 0;
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    min-height: 48px;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(60px);
+    backdrop-filter: blur(60px);
+    color: #fff;
+    font-family: var(--vt-mono);
+    text-transform: uppercase;
+    font-size: 11px;
+    line-height: 1.05;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+.product-page-3 .vt-person.is-active {
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 1;
+}
+
+.product-page-3 .vt-thumb {
+    display: block;
+    width: 35%;
+    height: 65px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.product-page-3 .vt-person-name {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.product-page-3 .vt-person-fill {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    background: #2a2a2a;
+    transition: width 0.2s linear;
+}
+
+.product-page-3 .vt-person-text {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    padding-inline: 10px;
+}
+
+@media (min-width: 768px) {
+    .product-page-3 .vt-label { font-size: 15px; }
+    .product-page-3 .vt-caption { font-size: 15px; }
+
+    .product-page-3 .vt-caption-row {
+        right: calc(var(--vt-inset) + 360px);
+        left: calc(var(--vt-inset) + 360px);
+    }
+
+    .product-page-3 .vt-people {
+        position: absolute;
+        z-index: 2;
+        right: var(--vt-inset);
+        bottom: var(--vt-inset);
+        justify-content: flex-end;
+    }
+
+    .product-page-3 .vt-person {
+        flex: none;
+        min-height: 0;
+        font-size: 15px;
+        opacity: 1;
+    }
+
+    .product-page-3 .vt-thumb {
+        width: 56px;
+        height: 40px;
+    }
+
+    /* Only the active person shows a name on desktop, as on their page. */
+    .product-page-3 .vt-person:not(.is-active) .vt-person-name {
+        display: none;
+    }
+}

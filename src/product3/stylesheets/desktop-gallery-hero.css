@@ -1,0 +1,11 @@
+/* Desktop hero gallery, big first image (Steffen 2026-11-24, trial).
+ * The bottle photo spans both columns, cropped shorter (68% tall), then two even rows of two.
+ * The sixth tile (Amara's portrait) is hidden on desktop so no tile sits
+ * alone; phones keep all six in the swipe carousel (max-width 959px).
+ * To revert: delete this file and its import in ../styles.ts. */
+@media (min-width: 960px) {
+    .gallery-grid > :first-child { grid-column: 1 / -1; }
+    .gallery-grid > :first-child .css-1lule79::before { padding-bottom: 68% !important; }
+    .gallery-grid > :first-child img { object-position: 50% 36%; }
+    .gallery-grid > :last-child { display: none; }
+}

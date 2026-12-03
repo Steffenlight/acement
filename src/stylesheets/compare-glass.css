@@ -1,0 +1,156 @@
+/* "How LIGHT compares" in seed.com's style (2026-11-22): a dark full-width
+ * band with the product dimmed behind it, the headline on the left, and a
+ * frosted glass table on the right with a soft highlight behind LIGHT's
+ * column. Sizes measured from Seed's page at 1470px. Sits under the existing
+ * comparison table (ComparisonBand), which stays. */
+.cg {
+    --cg-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    /* Full width to the screen edges, dark, with the spinning bottle behind
+     * (Steffen's pick over the cells image, 2026-11-22). */
+    background: #0d0d0c;
+    color: #fcfcf7;
+    font-family: var(--cg-sans);
+    padding: 64px 56px;
+}
+.cg-bg {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: min(1100px, 120%);
+    transform: translate(-50%, -50%);
+    opacity: 0.26;
+    filter: blur(3px);
+    pointer-events: none;
+}
+.cg-bg video { width: 100%; height: auto; display: block; }
+.cg-inner {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 1358px;
+    margin: 0 auto;
+}
+.cg-title {
+    flex: 0 0 304px;
+    margin: 0;
+    font-size: 48px;
+    line-height: 1.1;
+    font-weight: 350;
+    letter-spacing: -0.02em;
+}
+.cg-wrap { flex: 0 1 760px; min-width: 0; }
+.cg-table { width: 100%; border-collapse: separate; border-spacing: 0; isolation: isolate; }
+/* The glass card. Tables ignore padding, so the card is a wrapper. */
+.cg-card {
+    padding: 24px 16px;
+    border-radius: 32px;
+    border: 1px solid rgba(252, 252, 247, 0.2);
+    background: rgba(252, 252, 247, 0.1);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+}
+.cg-table th, .cg-table td { padding: 0; vertical-align: middle; }
+.cg-head th { height: 48px; font-size: 16px; font-weight: 350; text-align: center; }
+.cg-col-light { width: 36%; position: relative; }
+/* The highlight behind LIGHT's column, drawn once from the header cell down. */
+.cg-head .cg-col-light::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--cg-col-h, 420px);
+    border-radius: 16px;
+    background: rgba(252, 252, 247, 0.16);
+}
+.cg-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid #fcfcf7;
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 1;
+}
+.cg-pill svg { height: 12px; width: auto; display: block; }
+.cg-other { width: 32%; }
+.cg-light-cell { font-size: 16px; line-height: 22px; font-weight: 500; padding: 0 12px; }
+.cg-row th {
+    height: 58px;
+    padding: 6px 16px 6px 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    text-align: left;
+    color: rgba(252, 252, 247, 0.65);
+}
+.cg-row td { text-align: center; height: 58px; }
+.cg-dot { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #292923; }
+.cg-other-cell { font-size: 14px; line-height: 19.6px; padding: 0 12px; color: rgba(252, 252, 247, 0.85); }
+.cg-note { margin: 12px 0 0; font-size: 12px; opacity: 0.7; text-align: center; }
+
+.cg-q {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(252, 252, 247, 0.6);
+    font-size: 12px;
+    line-height: 1;
+}
+.cg-swipe { display: none; }
+
+/* Phone (2026-11-22): instead of squeezing three columns into the screen,
+ * the table keeps comfortable widths and scrolls sideways inside the glass
+ * card, LIGHT's column first. Rows stay short, so the band stays slim. */
+@media (max-width: 860px) {
+    .cg { padding: 40px 16px; }
+    .cg-inner { flex-direction: column; gap: 20px; }
+    .cg-title { flex: none; font-size: 28px; }
+    .cg-wrap { flex: none; width: 100%; }
+    .cg-card { padding: 16px 0 14px; }
+    /* Sideways only. The column highlight runs a few px past the last row,
+     * which made the box scrollable up and down too, so it wobbled while
+     * swiping. Lock the vertical axis and make room for the highlight. */
+    .cg-scroll {
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0 12px 10px;
+    }
+    .cg-scroll::-webkit-scrollbar { display: none; }
+    .cg-table { width: 520px; }
+    .cg-col-light { width: 180px; }
+    .cg-other { width: 170px; }
+    .cg-head th { height: 44px; font-size: 14px; line-height: 18px; }
+    .cg-row td { height: 46px; }
+    .cg-light-cell { font-size: 14px; line-height: 18px; padding: 0 8px; }
+    .cg-other-cell { font-size: 13px; line-height: 17px; padding: 0 8px; }
+    .cg-pill { font-size: 12px; padding: 5px 8px; }
+    .cg-note { margin: 10px 12px 0; font-size: 11px; }
+    .cg-swipe { display: block; margin: 8px 0 0; font-size: 12px; text-align: center; opacity: 0.7; }
+    .cg-bg { width: 180%; }
+}
+
+/* Product images in the header (2026-11-27): bottle over LIGHT, pen over
+ * GLP-1 drugs. */
+.cg-head th { height: auto; padding: 16px 0 12px; vertical-align: bottom; }
+.cg-media { height: 150px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 14px; }
+.cg-img-bottle { height: 150px; width: auto; filter: drop-shadow(0 0 18px rgba(252, 252, 247, 0.18)); }
+.cg-img-pen { width: 88%; max-width: 230px; height: auto; transform: translateY(-20px); }
+@media (max-width: 860px) {
+    .cg-head th { padding: 12px 0 10px; }
+    .cg-media { height: 110px; margin-bottom: 10px; }
+    .cg-img-bottle { height: 110px; }
+    .cg-img-pen { max-width: 160px; transform: translateY(-14px); }
+}

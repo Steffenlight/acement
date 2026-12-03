@@ -1,51 +1,59 @@
-import React from 'react'
-import type { JSX } from 'react/jsx-runtime'
+import React, { useState } from 'react'
 
-import Right_pointing_arrow from './icons/Right_pointing_arrow.tsx'
-import Vertical_horizontal_cross from './icons/Vertical_horizontal_cross.tsx'
-import Right_pointing_arrow2 from './icons/Right_pointing_arrow2.tsx'
-import CategoryButton from './CategoryButton.tsx'
-import LinkOverlay from './LinkOverlay.tsx'
+import ResearchDrawer from '../product3/components/ResearchDrawer.tsx'
+
+/* The four benefits around the tablet on the home page: the four pillars from the
+ * LIGHT brief. The study numbers these replaced now live in the bottle section
+ * above (HomeSpin). The button under the stage opens the same study drawer.
+ *
+ * They are structure/function claims, so each carries the dagger that points to
+ * the FDA line in SiteFooter. Keep both if the wording changes.
+ */
+const BENEFITS: { title: string; body: string }[] = [
+    { title: 'Fewer cravings', body: 'Quiets the food noise between meals.' },
+    { title: 'Fuller, faster', body: 'A meal feels like enough sooner.' },
+    /* 3 and 4 (2026-11-20): the first two are how it feels, these two are
+     * what changes. 3 is what you see (the mirror), 4 is what happens inside
+     * (the burn). Keep them apart so they don't repeat each other. */
+    { title: 'Better body composition', body: 'Less fat, same muscle. You look leaner, not just skinnier.' },
+    { title: 'Better metabolic health', body: 'Keeping your muscle keeps your body burning energy, even at rest.' }
+]
 
 
 // Component
 
         function FactsList() {
+            const [studyOpen, setStudyOpen] = useState(false)
+
             return (
-                <ul role={"list"} className={"css-tevdxy"}>
-                    <FactItem
-                        className="fact-1 css-1pdl5pd"
-                        value="18"
-                        label={<p className={"chakra-text css-18ogj9d"}>Years of research</p>}
-                        description="In collaboration with the Swiss Federal Institute of Technology de Lausanne (EPFL)"
-                    />
-                    <FactItem
-                        className="fact-2 css-1pdl5pd"
-                        value="25"
-                        label={<p className={"chakra-text css-18ogj9d"}>Human clinical trials</p>}
-                        description="Completed and ongoing gold-standard clinical trials involving over 2000 participants"
-                    />
-                    <FactItem
-                        className="chakra-linkbox fact-3 css-uthc7x"
-                        value="500⁺"
-                        label={
-                            <CategoryButton
-                                buttonClassName="chakra-button css-1giyd6w"
-                                label="Studies on Urolithin A"
-                                paragraphLabel={true}
+                <>
+                <div className={"fs-stage"}>
+                    <ul role={"list"} className={"css-tevdxy"}>
+                        {BENEFITS.map((b, i) => (
+                            <FactItem
+                                key={b.title}
+                                className={`fact-${i + 1} css-1pdl5pd`}
+                                value={`${b.title}*`}
+                                label={<p className={"chakra-text css-18ogj9d"}>{b.body}</p>}
                             />
-                        }
-                        description="Scientists have extensively explored the effectiveness of Urolithin A on health"
-                        trailing={<Vertical_horizontal_cross />}
-                    />
-                    <FactItem
-                        className="chakra-linkbox fact-4 css-ofjvn9"
-                        value="80"
-                        label={<LinkOverlay label="Patents" />}
-                        description="Our proprietary ingredient Mitopure® is protected under 80 patents"
-                        trailing={<Right_pointing_arrow2 />}
-                    />
-                </ul>
+                        ))}
+                    </ul>
+                    <img className={"fs-tablet"} src={"/images/light-tablet-fade.webp"} alt={"A white LIGHT tablet resting on a white plate"} width={1200} height={1200} />
+                </div>
+                {/* Outside the stage: the tablet centres on the stage's height. */}
+                <div className={"fs-study"}>
+                    <button
+                        type={"button"}
+                        className={"fs-study-button"}
+                        onClick={() => setStudyOpen(true)}
+                        aria-haspopup={"dialog"}
+                        aria-expanded={studyOpen}
+                    >
+                        See study
+                    </button>
+                </div>
+                <ResearchDrawer open={studyOpen} onClose={() => setStudyOpen(false)} />
+                </>
             )
         }
     
@@ -55,15 +63,11 @@ import LinkOverlay from './LinkOverlay.tsx'
         function FactItem({
             className,
             value,
-            label,
-            description,
-            trailing
+            label
         }: {
             className: string;
             value: string;
             label: React.ReactNode;
-            description: string;
-            trailing?: React.ReactNode;
         }) {
             return (
                 <li className={className}>
@@ -71,19 +75,9 @@ import LinkOverlay from './LinkOverlay.tsx'
                         {value}
                     </h2>
                     <div role={"separator"} className={"css-xhr5qh"}>
-
+                        <span className={"fs-leader"} aria-hidden={"true"} />
                     </div>
-                    <div className={"css-gg4vpm"}>
-                        <div className={"chakra-stack css-1knm577"}>
-                            {label}
-                            <div className={"css-0"}>
-                                <p className={"chakra-text css-v5oyqe"}>
-                                    {description}
-                                </p>
-                            </div>
-                        </div>
-                        {trailing}
-                    </div>
+                    {label}
                 </li>
             )
         }

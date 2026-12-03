@@ -1,0 +1,480 @@
+/* Video footer, shared by every page that uses SiteFooter. Full bleed: the
+   capture's rounded card and side margins are switched off here. The clip sits
+   behind everything on a near-black fallback for the moment before it loads.
+   Structure follows the System Labs footer: scrambling headline and button, then
+   three columns: bracketed rail (spinning bottle, copyright), black panel with
+   links and subscribe plus disclosures, bracketed rail (status). */
+
+footer.footer .css-oah547 {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+footer.footer .css-7qblmy {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: #050507;
+    isolation: isolate;
+    color: #fff;
+    --sf-line: rgba(255, 255, 255, 0.28);
+    --sf-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sf-muted: rgba(255, 255, 255, 0.6);
+}
+
+.footer-video {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.footer-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sf-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    padding: clamp(96px, 11vw, 170px) 20px;
+    text-align: center;
+}
+
+.sf-headline {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    color: #fff;
+    font-family: var(--sf-mono);
+    font-size: clamp(20px, 2.2vw, 32px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.sf-cta,
+.sf-subscribe button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--timeline-fonts-sans);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.sf-cta {
+    position: relative;
+    width: min(100%, 600px);
+    padding: 12px 20px;
+    background: #fff;
+    color: #000;
+}
+
+.sf-cta svg,
+.sf-subscribe button svg {
+    width: 10px;
+    height: 12px;
+    flex: none;
+}
+
+/* Rail, panel, rail, running to the page edges */
+.sf-grid {
+    display: grid;
+    grid-template-columns: clamp(100px, 8.5vw, 132px) minmax(0, 1fr) clamp(100px, 8.5vw, 132px);
+    gap: 15px;
+    padding: 0 15px 15px;
+}
+
+.sf-rail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 12px;
+}
+
+/* Brackets: one line down each side, with short returns top and bottom */
+.sf-rail::before,
+.sf-rail::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 24px;
+    border: 1px solid var(--sf-line);
+    pointer-events: none;
+}
+.sf-rail::before { left: 0; border-right: 0; }
+.sf-rail::after { right: 0; border-left: 0; }
+
+.sf-rail--left {
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* The clip is on black, so screen drops its square onto the footer video */
+.sf-bottle {
+    width: 100%;
+    aspect-ratio: 1;
+    mix-blend-mode: screen;
+}
+.sf-bottle video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.sf-copyright {
+    color: var(--sf-muted);
+    font-family: var(--sf-mono);
+    font-size: 12px;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.sf-rail--right {
+    align-items: center;
+    justify-content: center;
+}
+
+.sf-status {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.sf-available {
+    margin: 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: var(--sf-muted);
+    font-family: var(--sf-mono);
+    font-size: 12px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.sf-available strong {
+    color: #fff;
+    font-weight: 400;
+}
+
+.sf-center {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sf-panel {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    border: 1px solid var(--sf-line);
+    background: #000;
+}
+
+.sf-nav {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 16px;
+}
+
+.sf-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.sf-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.sf-label {
+    color: var(--sf-muted);
+    font-family: var(--sf-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.sf-column .sf-label {
+    margin-bottom: 6px;
+}
+
+.sf-column a {
+    color: #fff;
+    font-family: var(--timeline-fonts-sans);
+    font-size: 14px;
+    line-height: 130%;
+    text-decoration: none;
+}
+
+.sf-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.sf-legal-links a {
+    color: var(--sf-muted);
+    font-family: var(--sf-mono);
+    font-size: 12px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.sf-column a:hover,
+.sf-legal-links a:hover {
+    opacity: 0.65;
+}
+
+.sf-subscribe {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-left: 1px solid var(--sf-line);
+}
+
+/* Our own cell still run through a 1-bit ordered dither */
+.sf-dither {
+    flex: 1 1 auto;
+    min-height: 150px;
+    background: #000 url('/images/footer-cells-dither.png') 50% 50% / cover no-repeat;
+}
+
+.sf-subscribe .sf-label {
+    padding: 16px 16px 8px;
+    color: #fff;
+}
+
+.sf-subscribe input {
+    width: 100%;
+    padding: 8px 16px 16px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #fff;
+    font-family: var(--timeline-fonts-sans);
+    font-size: 16px;
+}
+
+.sf-subscribe input::placeholder {
+    color: var(--sf-muted);
+}
+
+.sf-subscribe button {
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.24);
+    color: #fff;
+}
+
+.sf-subscribe button:hover {
+    background: rgba(255, 255, 255, 0.34);
+}
+
+.sf-disclosures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 40px;
+    margin-top: 28px;
+}
+
+.sf-disclosures p,
+.sf-references p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: var(--timeline-fonts-sans);
+    font-size: 12px;
+    font-style: italic;
+    line-height: 140%;
+}
+
+.sf-references {
+    margin-top: 16px;
+}
+
+.sf-references * {
+    border-color: var(--sf-line);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Rails become short horizontal bands under the panel */
+@media (max-width: 899px) {
+    .sf-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 0 12px 12px;
+    }
+
+    .sf-center {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .sf-rail--left {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+
+    .sf-bottle {
+        width: 64px;
+        flex: none;
+    }
+
+    .sf-available {
+        writing-mode: horizontal-tb;
+        transform: none;
+        white-space: normal;
+        padding-top: 18px;
+    }
+}
+
+@media (max-width: 767px) {
+    .sf-panel,
+    .sf-disclosures {
+        grid-template-columns: 1fr;
+    }
+
+    .sf-columns {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 32px;
+    }
+
+    .sf-subscribe {
+        border-top: 1px solid var(--sf-line);
+        border-left: 0;
+    }
+}
+
+/* Seed-style pass (2026-11-24), in LIGHT's tokens as the other Seed-style
+   sections use them (compare-glass.css, lab-testing.css): cream #fcfcf7 type
+   in Suisse Intl sentence case, a big calm headline, cream pill CTA, frosted
+   glass panel and rails with 32px corners, pill subscribe field. The video
+   stays behind. Delete this block (and restore the scramble) to undo. */
+footer.footer .css-7qblmy {
+    --sf-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    --sf-mono: var(--sf-sans);
+    --sf-cream: #fcfcf7;
+    --sf-line: rgba(252, 252, 247, 0.2);
+    --sf-muted: rgba(252, 252, 247, 0.6);
+    --sf-glass: rgba(252, 252, 247, 0.08);
+    background: #0d0d0c;
+    color: var(--sf-cream);
+    font-family: var(--sf-sans);
+}
+footer.footer .sf-intro { gap: 40px; }
+footer.footer .sf-headline {
+    font-family: var(--sf-sans);
+    font-size: clamp(34px, 3.6vw, 56px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--sf-cream);
+}
+footer.footer .sf-headline span + span { color: var(--sf-muted); }
+footer.footer .sf-cta {
+    width: auto;
+    gap: 14px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--sf-cream);
+    color: #292923;
+    font-family: var(--sf-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+footer.footer .sf-grid { gap: 12px; padding: 0 16px 16px; }
+footer.footer .sf-rail::before,
+footer.footer .sf-rail::after { display: none; }
+footer.footer .sf-rail,
+footer.footer .sf-panel {
+    border: 1px solid var(--sf-line);
+    border-radius: 32px;
+    background: var(--sf-glass);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+}
+footer.footer .sf-rail { padding: 20px 16px; }
+footer.footer .sf-panel { overflow: hidden; }
+footer.footer .sf-status { top: 20px; left: 20px; width: 8px; height: 8px; border-radius: 50%; background: #9fd49a; }
+
+footer.footer .sf-copyright,
+footer.footer .sf-available,
+footer.footer .sf-label,
+footer.footer .sf-legal-links a {
+    font-family: var(--sf-sans);
+    text-transform: none;
+    letter-spacing: -0.01em;
+}
+footer.footer .sf-available strong { color: var(--sf-cream); }
+footer.footer .sf-nav { padding: 28px; }
+footer.footer .sf-label { font-size: 14px; }
+footer.footer .sf-column { gap: 10px; }
+footer.footer .sf-column a { color: var(--sf-cream); font-family: var(--sf-sans); font-size: 16px; }
+footer.footer .sf-legal-links { gap: 8px 16px; }
+footer.footer .sf-legal-links a { font-size: 13px; }
+
+footer.footer .sf-subscribe {
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 12px 12px 20px;
+    border-left: 1px solid var(--sf-line);
+}
+footer.footer .sf-dither { border-radius: 20px; }
+footer.footer .sf-subscribe .sf-label { padding: 8px 8px 0; color: var(--sf-cream); font-size: 16px; font-weight: 500; }
+footer.footer .sf-subscribe input {
+    padding: 14px 20px;
+    border: 1px solid var(--sf-line);
+    border-radius: 999px;
+    background: rgba(252, 252, 247, 0.06);
+    color: var(--sf-cream);
+    font-family: var(--sf-sans);
+}
+footer.footer .sf-subscribe button {
+    padding: 14px 20px;
+    border-radius: 999px;
+    background: var(--sf-cream);
+    color: #292923;
+    font-family: var(--sf-sans);
+    font-size: 16px;
+    font-weight: 500;
+}
+footer.footer .sf-subscribe button:hover { background: #fff; }
+
+footer.footer .sf-disclosures { margin-top: 24px; padding: 0 8px; }
+footer.footer .sf-disclosures p,
+footer.footer .sf-references p { font-style: normal; color: var(--sf-muted); }
+footer.footer .sf-references { padding: 0 8px; }
+
+@media (max-width: 767px) {
+    footer.footer .sf-grid { padding: 0 12px 12px; }
+    footer.footer .sf-rail,
+    footer.footer .sf-panel { border-radius: 24px; }
+    footer.footer .sf-nav { padding: 20px; }
+    footer.footer .sf-subscribe { border-left: 0; border-top: 1px solid var(--sf-line); }
+    footer.footer .sf-headline { font-size: 32px; }
+}

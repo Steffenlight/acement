@@ -1,0 +1,61 @@
+/* Header over the hero (2026-11-10).
+ *
+ * Add .header-over-hero to a page's root and the hero rises under the header
+ * instead of starting below it: the headroom wrapper collapses to nothing,
+ * the header (already transparent) floats on top, its ink turns white and the
+ * LIGHT wordmark takes the glow from home-compare.css. The announcement bar
+ * stays above. Used by the home page and /light-v3. The hero under it is
+ * responsible for its own top scrim and for filling the space (100svh minus
+ * the 38px announcement bar). */
+
+.header-over-hero .headroom-wrapper {
+    height: 0 !important;
+}
+
+.header-over-hero .headroom {
+    z-index: 10 !important;
+}
+
+.header-over-hero #header .headroom,
+.header-over-hero #header .headroom a,
+.header-over-hero #header .headroom button,
+.header-over-hero #header .headroom svg,
+.header-over-hero #header .headroom span {
+    color: #fff !important;
+}
+
+.header-over-hero #header {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+.header-over-hero #header .headroom * {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.header-over-hero #header .light-wordmark {
+    color: #fff !important;
+    filter:
+        drop-shadow(0 0 4px rgba(255, 255, 255, 0.9))
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.55))
+        drop-shadow(0 0 30px rgba(190, 220, 255, 0.35));
+}
+
+/* Home hero: fill the screen under the announcement bar, with a soft scrim
+   at the top so the menu reads over the photo's pale sky. ::before, because
+   hero-system.css already uses ::after for the bottom fade behind the bar. */
+.header-over-hero .hs-hero {
+    --hs-header-h: 38px;
+}
+
+.header-over-hero .hs-hero .hs-media::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 180px;
+    z-index: 1;
+    background: linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
+    pointer-events: none;
+}

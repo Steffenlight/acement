@@ -1,0 +1,52 @@
+/* seed.com FAQ, measured on seed.com/daily-synbiotic (2026-11-27, 1463px).
+ * Seed's green ink swapped for ours (#292923); rule colour kept as Seed's
+ * light grey-green #d2d8d0 shifted to our warm grey. */
+.sf {
+    --sf-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    --sf-ink: #292923;
+    --sf-rule: #dcdcd4;
+    font-family: var(--sf-sans);
+    color: var(--sf-ink);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: space-between;
+    gap: 48px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 96px 48px;
+}
+.sf-head { flex: 1 1 auto; max-width: 560px; }
+.sf-title { margin: 0; font: 400 48px/56px var(--sf-sans); letter-spacing: -0.01em; color: var(--sf-ink); }
+.sf .sf-contact { margin: 24px 0 0; font-size: 16px; line-height: 24px; color: rgba(41, 41, 35, 0.68); }
+.sf-contact a { color: var(--sf-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.sf-list { flex: 0 1 660px; min-width: 0; }
+.sf-item { border-top: 1px solid var(--sf-rule); }
+.sf-item:last-of-type { border-bottom: 1px solid var(--sf-rule); }
+.sf .sf-q {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    width: 100%; padding: 16px 0; margin: 0; border: 0; background: none; cursor: pointer; text-align: left;
+    font: 500 16px/20.8px var(--sf-sans); letter-spacing: -0.01em; color: var(--sf-ink);
+}
+.sf-q svg { flex: 0 0 16px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.sf-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.sf-a[data-open="true"] { grid-template-rows: 1fr; }
+.sf-a > div { overflow: hidden; }
+.sf .sf-a p { margin: 0; padding: 0 40px 16px 0; font-size: 16px; line-height: 24px; color: var(--sf-ink); }
+.sf-a a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.sf .sf-all {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 16px; padding: 0; border: 0; background: none; cursor: pointer;
+    font: 400 16px/18px var(--sf-sans); color: var(--sf-ink);
+}
+.sf-all svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.1; transition: transform .2s; }
+.sf-all svg[data-up="true"] { transform: rotate(180deg); }
+
+@media (max-width: 900px) {
+    .sf { flex-direction: column; gap: 32px; padding: 64px 16px; }
+    .sf-head { max-width: none; }
+    .sf-list { flex: none; }
+    .sf-title { font-size: 32px; line-height: 38px; }
+    .sf .sf-contact { margin-top: 16px; }
+}

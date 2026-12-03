@@ -1,4 +1,4 @@
-html { line-height: 1.5; text-size-adjust: 100%; font-family: system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizelegibility; touch-action: manipulation; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-family: system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizelegibility; touch-action: manipulation; }
 body { position: relative; min-height: 100%; margin: 0px; font-feature-settings: "kern"; }
 :where(*) { border-width: 0px; border-style: solid; box-sizing: border-box; overflow-wrap: break-word; }
 main { display: block; }

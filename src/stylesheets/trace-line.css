@@ -1,0 +1,30 @@
+/* See components/TraceLine.tsx. The class is repeated so a host button's own
+   `svg` sizing rule can't shrink it: the footer CTA sets 10x12 on its arrow and
+   /light-v3's `.product-page-3 .ob-cta svg` sets 16x16. */
+svg.trace-line.trace-line.trace-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+.trace-line rect {
+    fill: none;
+    stroke: #fff;
+    stroke-linecap: butt;
+    animation: trace-line-travel 3s linear infinite;
+}
+@keyframes trace-line-travel {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: calc(-1 * var(--trace-p));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .trace-line rect {
+        animation: none;
+    }
+}

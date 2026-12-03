@@ -1,0 +1,229 @@
+/* Founder band, after systemlabs.com's slim trust band: full-bleed motion-blur
+   photo behind one black frame. Desktop: portrait flush left, text right. */
+.founder-highlights {
+    --fh-line: #303030;
+    --fh-muted: #8a8a8a;
+    --fh-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: clamp(44px, 4.5vw, 72px) 20px;
+    overflow: hidden;
+    background: #151515 url('/images/founder-motion-bg.webp') 50% 40% / cover no-repeat;
+    color: #fff;
+    font-family: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+}
+
+.founder-highlights h2,
+.founder-highlights h3,
+.founder-highlights p,
+.founder-highlights blockquote {
+    margin: 0;
+}
+
+.founder-highlights__title,
+.founder-highlights h3,
+.founder-highlights__role {
+    font-family: var(--fh-mono);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.founder-highlights__title {
+    font-size: 12px;
+    color: var(--fh-muted);
+}
+
+/* The black frame */
+.founder-highlights__frame {
+    display: flex;
+    width: 100%;
+    max-width: 1180px;
+    background: #000;
+}
+
+.founder-highlights__media {
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(260px, 24vw, 340px);
+    aspect-ratio: 4 / 5;
+}
+
+.founder-highlights__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.founder-highlights__caption {
+    flex: 1 1 0%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    min-width: 0;
+    padding: clamp(24px, 3.2vw, 48px);
+}
+
+/* Uppercase mono, as systemlabs.com sets its big statements. */
+.founder-highlights__quote {
+    font-family: var(--fh-mono);
+    font-size: clamp(18px, 2vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    text-wrap: pretty;
+}
+
+.founder-highlights__quote span {
+    color: #3c3c3c;
+    transition: color 0.35s ease;
+}
+
+.founder-highlights__quote span.is-lit { color: #fff; }
+
+.founder-highlights__byline {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--fh-line);
+}
+
+.founder-highlights__role {
+    margin-top: 4px;
+    color: var(--fh-muted);
+}
+
+.founder-highlights h3,
+.founder-highlights__role {
+    font-size: 14px;
+}
+
+/* Mobile: portrait over text, inside the same frame */
+@media (max-width: 767px) {
+    .founder-highlights {
+        padding: 36px 16px;
+    }
+
+    .founder-highlights__frame {
+        flex-direction: column;
+    }
+
+    .founder-highlights__media {
+        width: 100%;
+        aspect-ratio: 5 / 4;
+    }
+
+    .founder-highlights__media img {
+        object-position: 50% 15%;
+    }
+
+    .founder-highlights__caption {
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .founder-highlights__quote { font-size: 19px; }
+}
+
+/* Light version, same layout, on the pale cell image from the Day 7/30/90 band.
+   Drop the modifier in FounderHighlights.tsx to go back to the black frame. */
+.founder-highlights--light {
+    --fh-line: rgba(0, 0, 0, 0.22);
+    --fh-muted: #747474;
+    background: #e4e8ec url('/images/study-cells-hd.webp') 30% 68% / cover no-repeat;
+    color: #000;
+}
+
+.founder-highlights--light .founder-highlights__frame {
+    background: #FFFFFC;
+}
+
+.founder-highlights--light .founder-highlights__quote span {
+    color: #c9c9c6;
+}
+
+.founder-highlights--light .founder-highlights__quote span.is-lit {
+    color: #000;
+}
+
+/* Seed version (2026-11-24): layout after seed.com, in LIGHT's own tokens as
+   used by the other Seed-style sections on /light (results-timeline.css,
+   science-seed.css): Suisse Intl 400, ink #292923, cream ground, 32px corners,
+   plain sans labels. No frame and no photo behind. Swap the modifier back to
+   --light to undo. */
+section.founder-highlights.founder-highlights--seed {
+    --fh-sans: "Suisse Intl", -apple-system, Helvetica, Arial, sans-serif;
+    --fh-ink: #292923;
+    --fh-line: rgba(41, 41, 35, 0.12);
+    --fh-muted: rgba(41, 41, 35, 0.56);
+    background: #f1f0eb;
+    background-color: #f1f0eb;
+    border-radius: 32px;
+    color: var(--fh-ink);
+    font-family: var(--fh-sans);
+    padding: clamp(56px, 7vw, 112px) clamp(20px, 5vw, 80px);
+}
+
+section.founder-highlights.founder-highlights--seed .founder-highlights__frame {
+    background: transparent;
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+}
+
+section.founder-highlights.founder-highlights--seed .founder-highlights__media {
+    width: clamp(260px, 32vw, 440px);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+section.founder-highlights.founder-highlights--seed .founder-highlights__caption {
+    padding: 0;
+    justify-content: center;
+    gap: clamp(24px, 2.6vw, 40px);
+}
+
+section.founder-highlights.founder-highlights--seed .founder-highlights__title,
+section.founder-highlights.founder-highlights--seed h3,
+section.founder-highlights.founder-highlights--seed .founder-highlights__role {
+    font-family: var(--fh-sans);
+    text-transform: none;
+    letter-spacing: -0.01em;
+}
+
+section.founder-highlights.founder-highlights--seed .founder-highlights__title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--fh-muted);
+}
+
+section.founder-highlights.founder-highlights--seed .founder-highlights__quote {
+    font-family: var(--fh-sans);
+    font-weight: 400;
+    font-size: clamp(26px, 2.8vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+
+section.founder-highlights.founder-highlights--seed .founder-highlights__quote span { color: rgba(41, 41, 35, 0.2); }
+section.founder-highlights.founder-highlights--seed .founder-highlights__quote span.is-lit { color: var(--fh-ink); }
+
+section.founder-highlights.founder-highlights--seed .founder-highlights__byline { padding-top: 18px; }
+section.founder-highlights.founder-highlights--seed h3 { font-size: 16px; font-weight: 500; color: var(--fh-ink); }
+section.founder-highlights.founder-highlights--seed .founder-highlights__role { font-size: 14px; }
+
+@media (max-width: 767px) {
+    section.founder-highlights.founder-highlights--seed { padding: 40px 20px; border-radius: 24px; }
+    section.founder-highlights.founder-highlights--seed .founder-highlights__frame { gap: 28px; }
+    section.founder-highlights.founder-highlights--seed .founder-highlights__media { width: 100%; aspect-ratio: 4 / 5; }
+    section.founder-highlights.founder-highlights--seed .founder-highlights__quote { font-size: 24px; }
+}

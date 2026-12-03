@@ -1,9 +1,10 @@
 
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import "./stylesheets/stylesheet_0.css"
 import "./stylesheets/acement-routes.css"
 import "./stylesheets/site-fixes.css"
+import "./stylesheets/header-over-hero.css"
 import "./stylesheets/inline-style-1.css"
 import "./stylesheets/inline-style-2.css"
 import "./stylesheets/inline-style-3.css"
@@ -336,9 +337,23 @@ import "./stylesheets/inline-style-329.css"
 import "./stylesheets/inline-style-330.css"
 import App from './App.tsx'
 
-createRoot(document.querySelector('html')).render(
+// React owns the whole <html> here, so it wipes the <head> from index.html on
+// mount. The pixel scripts have already run by then, but the meta tags were
+// lost, the viewport one included: without it iPhone Safari lays the page out
+// at 980px and auto-enlarges some text (the quote ticker jumping in size,
+// 2026-11-23). React 19 hoists <meta>/<title> rendered here into <head>.
+const tree = (
   <StrictMode>
+    <meta charSet="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="facebook-domain-verification" content="x07wbqq1qcxwh74xo8xjo3jyxm8xjm" />
+    <title>LIGHT</title>
     <App />
   </StrictMode>
 )
-   
+
+// /light arrives already rendered (scripts/prerender.mjs, 2026-12-03): attach
+// to that HTML instead of drawing the page again. Everything else renders here.
+const root = document.querySelector('html')!
+if ((window as unknown as { __LIGHT_SSR__?: number }).__LIGHT_SSR__) hydrateRoot(root, tree)
+else createRoot(root).render(tree)
