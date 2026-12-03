@@ -163,3 +163,17 @@
     }
     .bb .bb-dot[aria-current="true"] { width: 16px; background: #fff; }
 }
+
+/* Phones, 2026-12-03 (Steffen): cards fit their text (they were 270px with
+ * ~96px empty under the line), so they sit lower and more of the photo
+ * shows; photo pulled in on the bottle. */
+@media (max-width: 767px) {
+    .bb-panel { align-items: stretch; }
+    .bb-item { height: auto; }
+    .bb-icon { margin-bottom: 20px; }
+    .bb-bg img {
+        object-position: 80% 50%;
+        transform: scale(1.2);
+        transform-origin: 50% 70%;
+    }
+}
