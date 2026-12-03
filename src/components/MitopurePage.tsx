@@ -75,7 +75,8 @@ function MitopurePage() {
     						<span className={"fs-eyebrow"}>
     							LIGHT SC-01<sup>&#174;</sup>
     						</span>
-    						Less fat. More muscle. The natural peptide for your metabolic health.
+    						Less fat. More muscle.
+    						<span className={"fs-subtitle"}>The natural peptide for your metabolic health.</span>
     					</p>
     				</div>
     			</div>

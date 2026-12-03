@@ -469,3 +469,18 @@
 @media (max-width: 767px) {
     .section--reviews-overview-carousel > .css-hjkrkj { padding-inline: 10px; }
 }
+
+/* 2026-12-03: Benefits headline split. "Less fat. More muscle." is the
+   headline, the peptide line sits under it as a subtitle. */
+.fs-facts .css-1v3m2dw .fs-subtitle {
+    display: block;
+    margin-top: 16px;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    color: var(--fs-grey);
+}
+@media (max-width: 767px) {
+    .fs-facts .css-1v3m2dw .fs-subtitle { margin-top: 10px; font-size: 17px; }
+}
