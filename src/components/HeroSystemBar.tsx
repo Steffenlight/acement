@@ -29,7 +29,8 @@ function HeroSystemBar() {
                         bioengineered from nature
                     </h1>
                     <p className={"hs-sub"}>
-                        Works with your body to calm cravings and optimize your metabolic health.
+                        Fewer cravings. Full sooner.<br />
+                        Lose fat, keep muscle. Burn more at rest.
                     </p>
                 </div>
                 <Link to={"/light"} className={"hs-cta"}>
